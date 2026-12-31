@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:description="@string/service_description"
+    android:accessibilityEventTypes="typeWindowsChanged|typeViewAccessibilityFocused|typeViewScrolled|typeWindowContentChanged|typeWindowStateChanged|typeViewFocused|typeViewClicked"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:notificationTimeout="200"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:canControlMagnification="true"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    tools:targetApi="30"/>

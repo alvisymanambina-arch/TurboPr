@@ -1,0 +1,146 @@
+[
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_send.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_send.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_hud_back.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_hud_back.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable-nodpi_bg_app.jpg.flat",
+        "source": "mg.turbobot.app-main-33:/drawable-nodpi/bg_app.jpg"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xhdpi_ic_launcher_background.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_launcher_monochrome.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_launcher_monochrome.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_hud_pause.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_hud_pause.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxhdpi_ic_launcher_background.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_hud_stop.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_hud_stop.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_chat.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_chat.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/xml_turbobot_accessibility.xml.flat",
+        "source": "mg.turbobot.app-main-33:/xml/turbobot_accessibility.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_hud_check.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_hud_check.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_hud_menu.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_hud_menu.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxxhdpi_ic_launcher_background.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxxhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable-nodpi_ic_site_pr.png.flat",
+        "source": "mg.turbobot.app-main-33:/drawable-nodpi/ic_site_pr.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-mdpi_ic_launcher_background.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-mdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable-nodpi_robot_logo.png.flat",
+        "source": "mg.turbobot.app-main-33:/drawable-nodpi/robot_logo.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable_ic_hud_play.xml.flat",
+        "source": "mg.turbobot.app-main-33:/drawable/ic_hud_play.xml"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/drawable-nodpi_ic_site_turbo.png.flat",
+        "source": "mg.turbobot.app-main-33:/drawable-nodpi/ic_site_turbo.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-hdpi_ic_launcher_background.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-hdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-hdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "mg.turbobot.app-merged_res-31:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "mg.turbobot.app-main-33:/mipmap-xxxhdpi/ic_launcher.png"
+    }
+]

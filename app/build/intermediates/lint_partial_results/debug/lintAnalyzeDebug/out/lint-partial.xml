@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.9.0" type="partial_results">
+    <map id="NotificationPermission">
+        <entry
+            name="source"
+            boolean="true"/>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.intent.action.VIEW (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="2061"
+                            column="27"
+                            startOffset="93681"
+                            endLine="2061"
+                            endColumn="70"
+                            endOffset="93724"/>
+                        <location id="1"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="2072"
+                            column="27"
+                            startOffset="94071"
+                            endLine="2072"
+                            endColumn="117"
+                            endOffset="94161"/>
+                        <location id="2"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="2075"
+                            column="31"
+                            startOffset="94245"
+                            endLine="2075"
+                            endColumn="114"
+                            endOffset="94328"/>
+                        <location id="3"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/TurboWebActivity.java"
+                            line="335"
+                            column="27"
+                            startOffset="15537"
+                            endLine="335"
+                            endColumn="70"
+                            endOffset="15580"/>
+                    </map>
+                    <map id="android.settings.ACCESSIBILITY_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="1403"
+                            column="27"
+                            startOffset="65944"
+                            endLine="1403"
+                            endColumn="80"
+                            endOffset="65997"/>
+                    </map>
+                    <map id="android.settings.APPLICATION_DETAILS_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="1416"
+                            column="24"
+                            startOffset="66357"
+                            endLine="1416"
+                            endColumn="125"
+                            endOffset="66458"/>
+                    </map>
+                    <map id="android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="1436"
+                            column="27"
+                            startOffset="67179"
+                            endLine="1436"
+                            endColumn="94"
+                            endOffset="67246"/>
+                    </map>
+                    <map id="android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/mg/turbobot/ui/MainActivity.java"
+                            line="893"
+                            column="61"
+                            startOffset="42713"
+                            endLine="893"
+                            endColumn="127"
+                            endOffset="42779"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="mg.turbobot.ui.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <entry
+            name="model"
+            string="color[amber(DRP),bg(DRP),bg_light(DRP),blue(DRP),border(DRP),card(DRP),card_light(DRP),cyan(DRP),field(DRP),green(DRP),ink(DRP),muted(DRP),muted_light(DRP),orange(DRP),panel(DRP),pink(DRP),red(DRP),text(DRP),text_light(DRP),violet(DRP)],drawable[ic_chat(DRP),ic_hud_back(DRP),ic_hud_check(DRP),ic_hud_menu(DRP),ic_hud_pause(DRP),ic_hud_play(DRP),ic_hud_stop(DRP),ic_launcher_monochrome(DRP),ic_robot_background(U),ic_robot_foreground(U),ic_send(DRP),bg_app(DRP),ic_site_pr(DRP),ic_site_turbo(DRP),robot_logo(DRP)],font[poppins_regular(R),poppins_semibold(R)],mipmap[ic_launcher(DRP),ic_launcher_round(DRP)],plurals[total_tasks(U)],string[app_name(DRP),service_label(DRP),service_description(DRP),speed_description(U),accessibility_disabled(U),accessibility_starting(U),accessibility_active(U),webview_mode(U),enabled(U),disabled(U),today(U),today_count(U),today_count_limited(U),session_tasks(U),duration(U),hud_count(U),hud_speed_factor(U),hud_pause(U)],style[AppTheme(DRP),AppDialog(DRP),AppDialogLight(DRP),AppThemeLight(DRP)],xml[data_extraction_rules(U),backup_rules(U),turbobot_accessibility(DRP)];25^1c^1d^1b,26^1c^1d^1b,3a^1^11^23^3b^b^7,3b^11^b^7^5,3c^12^c^7^6,3d^2^12^23^3c^c^7,40^2a;;;"/>
+    </map>
+
+</incidents>

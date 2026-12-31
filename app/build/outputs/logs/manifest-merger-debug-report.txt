@@ -1,0 +1,394 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:2:1-65:12
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:2:1-65:12
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:2:1-65:12
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:2:1-65:12
+MERGED from [com.google.android.material:material:1.11.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b53c926829518ddffedf4fcd2dfd0ab5/transformed/material-1.11.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/91402ef00ca3fc6775bf820ba2743491/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alvisy/.gradle/caches/9.3.0/transforms/edbf07ede9c5dc050960b2efe1a0d37e/transformed/constraintlayout-2.0.1/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f1a2b821ac686452432cfb8e3e651f7b/transformed/appcompat-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/57b2f476604bf0e59aa5081a1d9f8d42/transformed/viewpager2-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.fragment:fragment:1.3.6] /home/alvisy/.gradle/caches/9.3.0/transforms/d6542b3239976c2bc821504313f5dd4c/transformed/fragment-1.3.6/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.8.0] /home/alvisy/.gradle/caches/9.3.0/transforms/e0c6fa37f0031cab0bf865839957ac3e/transformed/activity-1.8.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/42aa1918a706470decc354b06a4950bd/transformed/emoji2-views-helper-1.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cb75f3442ee3d7ff3747a92e81284a6e/transformed/drawerlayout-1.1.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/372f6728b5671f225d2fe8afd0ecba24/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/bb22ff9d3e594d76732e2d87186ef6a0/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.transition:transition:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/dbe623811dcaa3cead2f14ff57cb262e/transformed/transition-1.2.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b06e2cb21a027b791cf7e2b6acbb28e2/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/e090e3ef5c8b84461917a3c0de79231b/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/6a5a552bf0f863c05aae56e2393ba6a8/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/270a8e7010a7a5e8d528aefec4e8ea05/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/alvisy/.gradle/caches/9.3.0/transforms/e8d866aa2f8d0a803844ceb738f3937f/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/c87b638c3f340d8ddbee757434878108/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/8e49c2ebc2653c16313ef295035ad9de/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5a591b555f707ea9f1afe70dc6935064/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/968ea36b0402bb34bf0dd2db0df9f74b/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/4cd331e11ff87b460a92b982f3cb211a/transformed/lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-ktx:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/5773ed50c99b59fdd689aa928b9170ad/transformed/core-ktx-1.9.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/aeb1ba0bcbac9689b168917d775ed32f/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/1478f31faae06c2c08fa214d689e5986/transformed/recyclerview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.customview:customview:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/ddfd24535cad62298bcd050194d74a81/transformed/customview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/27e363a5517818e466489187b4832b2a/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cardview:cardview:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/88f2ee2503902dc1d00da651fb7539fc/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f7868b0fd6b65c763faf07349dbcaf64/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/60aaab7a8a5b43ac323ef12cbf5578fe/transformed/tracing-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/7b0a26604f2718ff7f983a78a80cd7ba/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/de9eee5d2004870bd222835e1c957fbd/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/eeb245ed94ae1d2cdc395fa0cdfd33cc/transformed/documentfile-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/dfc066eb7a778e12e61bded5701a4aa2/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/964db8eb0e4beb01ca2c6cc46c608784/transformed/print-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/9b96fad16245f2e47c73b9af487652f5/transformed/annotation-experimental-1.3.0/AndroidManifest.xml:17:1-22:12
+	package
+		INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:3:5-66
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:3:22-64
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:4:5-76
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:4:22-74
+uses-permission#android.permission.ACCESS_NOTIFICATION_POLICY
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:5:5-84
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:5:22-82
+queries
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:6:5-24:15
+intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:7:9-10:18
+action#android.intent.action.MAIN
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:8:13-64
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:8:21-62
+category#android.intent.category.LAUNCHER
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:9:13-72
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:9:23-70
+intent#action:name:android.intent.action.VIEW+data:scheme:https
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:11:9-14:18
+action#android.intent.action.VIEW
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:12:13-64
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:12:21-62
+data
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:13:13-43
+	android:scheme
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:13:19-41
+package#com.instagram.android
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:15:9-56
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:15:18-54
+package#com.instagram.lite
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:16:9-53
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:16:18-51
+package#com.zhiliaoapp.musically
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:17:9-59
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:17:18-57
+package#com.zhiliaoapp.musically.go
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:18:9-62
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:18:18-60
+package#com.ss.android.ugc.trill
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:19:9-59
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:19:18-57
+package#com.twitter.android
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:20:9-54
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:20:18-52
+package#com.twitter.android.lite
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:21:9-59
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:21:18-57
+package#com.facebook.katana
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:22:9-54
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:22:18-52
+package#com.facebook.lite
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:23:9-52
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:23:18-50
+application
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:25:5-64:19
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:25:5-64:19
+MERGED from [com.google.android.material:material:1.11.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b53c926829518ddffedf4fcd2dfd0ab5/transformed/material-1.11.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.11.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b53c926829518ddffedf4fcd2dfd0ab5/transformed/material-1.11.0/AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alvisy/.gradle/caches/9.3.0/transforms/edbf07ede9c5dc050960b2efe1a0d37e/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alvisy/.gradle/caches/9.3.0/transforms/edbf07ede9c5dc050960b2efe1a0d37e/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
+MERGED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f7868b0fd6b65c763faf07349dbcaf64/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f7868b0fd6b65c763faf07349dbcaf64/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:34:9-36
+	android:label
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:27:9-41
+	android:fullBackupContent
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:32:9-54
+	android:roundIcon
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:29:9-54
+	android:icon
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:28:9-43
+	android:allowBackup
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:30:9-36
+	android:theme
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:26:9-40
+	android:dataExtractionRules
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:31:9-65
+	android:usesCleartextTraffic
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:33:9-45
+activity#mg.turbobot.ui.MainActivity
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:35:9-44:20
+	android:screenOrientation
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:38:13-49
+	android:windowSoftInputMode
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:39:13-55
+	android:exported
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:37:13-36
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:36:13-55
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:40:13-43:29
+activity#mg.turbobot.ui.TurboWebActivity
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:45:9-51:57
+	android:screenOrientation
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:49:13-49
+	android:launchMode
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:48:13-44
+	android:windowSoftInputMode
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:51:13-55
+	android:exported
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:47:13-37
+	android:configChanges
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:50:13-115
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:46:13-59
+service#mg.turbobot.service.TurboBotService
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:52:9-63:19
+	android:label
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:53:13-50
+	android:exported
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:56:13-36
+	android:permission
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:55:13-79
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:54:13-63
+intent-filter#action:name:android.accessibilityservice.AccessibilityService
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:57:13-59:29
+action#android.accessibilityservice.AccessibilityService
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:58:17-91
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:58:25-89
+meta-data#android.accessibilityservice
+ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:60:13-62:65
+	android:resource
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:62:17-63
+	android:name
+		ADDED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:61:17-60
+uses-sdk
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+MERGED from [com.google.android.material:material:1.11.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b53c926829518ddffedf4fcd2dfd0ab5/transformed/material-1.11.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.11.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b53c926829518ddffedf4fcd2dfd0ab5/transformed/material-1.11.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/91402ef00ca3fc6775bf820ba2743491/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/91402ef00ca3fc6775bf820ba2743491/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alvisy/.gradle/caches/9.3.0/transforms/edbf07ede9c5dc050960b2efe1a0d37e/transformed/constraintlayout-2.0.1/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alvisy/.gradle/caches/9.3.0/transforms/edbf07ede9c5dc050960b2efe1a0d37e/transformed/constraintlayout-2.0.1/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f1a2b821ac686452432cfb8e3e651f7b/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f1a2b821ac686452432cfb8e3e651f7b/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/57b2f476604bf0e59aa5081a1d9f8d42/transformed/viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/57b2f476604bf0e59aa5081a1d9f8d42/transformed/viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.3.6] /home/alvisy/.gradle/caches/9.3.0/transforms/d6542b3239976c2bc821504313f5dd4c/transformed/fragment-1.3.6/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.3.6] /home/alvisy/.gradle/caches/9.3.0/transforms/d6542b3239976c2bc821504313f5dd4c/transformed/fragment-1.3.6/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.8.0] /home/alvisy/.gradle/caches/9.3.0/transforms/e0c6fa37f0031cab0bf865839957ac3e/transformed/activity-1.8.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.8.0] /home/alvisy/.gradle/caches/9.3.0/transforms/e0c6fa37f0031cab0bf865839957ac3e/transformed/activity-1.8.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/42aa1918a706470decc354b06a4950bd/transformed/emoji2-views-helper-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/42aa1918a706470decc354b06a4950bd/transformed/emoji2-views-helper-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cb75f3442ee3d7ff3747a92e81284a6e/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cb75f3442ee3d7ff3747a92e81284a6e/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/372f6728b5671f225d2fe8afd0ecba24/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/372f6728b5671f225d2fe8afd0ecba24/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/bb22ff9d3e594d76732e2d87186ef6a0/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/bb22ff9d3e594d76732e2d87186ef6a0/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.transition:transition:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/dbe623811dcaa3cead2f14ff57cb262e/transformed/transition-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/dbe623811dcaa3cead2f14ff57cb262e/transformed/transition-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b06e2cb21a027b791cf7e2b6acbb28e2/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/b06e2cb21a027b791cf7e2b6acbb28e2/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/e090e3ef5c8b84461917a3c0de79231b/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/e090e3ef5c8b84461917a3c0de79231b/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/6a5a552bf0f863c05aae56e2393ba6a8/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/6a5a552bf0f863c05aae56e2393ba6a8/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/270a8e7010a7a5e8d528aefec4e8ea05/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/270a8e7010a7a5e8d528aefec4e8ea05/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/alvisy/.gradle/caches/9.3.0/transforms/e8d866aa2f8d0a803844ceb738f3937f/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/alvisy/.gradle/caches/9.3.0/transforms/e8d866aa2f8d0a803844ceb738f3937f/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/c87b638c3f340d8ddbee757434878108/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/c87b638c3f340d8ddbee757434878108/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/8e49c2ebc2653c16313ef295035ad9de/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/8e49c2ebc2653c16313ef295035ad9de/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5a591b555f707ea9f1afe70dc6935064/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5a591b555f707ea9f1afe70dc6935064/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/968ea36b0402bb34bf0dd2db0df9f74b/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/968ea36b0402bb34bf0dd2db0df9f74b/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/4cd331e11ff87b460a92b982f3cb211a/transformed/lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/4cd331e11ff87b460a92b982f3cb211a/transformed/lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-ktx:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/5773ed50c99b59fdd689aa928b9170ad/transformed/core-ktx-1.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/5773ed50c99b59fdd689aa928b9170ad/transformed/core-ktx-1.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/aeb1ba0bcbac9689b168917d775ed32f/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/aeb1ba0bcbac9689b168917d775ed32f/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/1478f31faae06c2c08fa214d689e5986/transformed/recyclerview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/1478f31faae06c2c08fa214d689e5986/transformed/recyclerview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/ddfd24535cad62298bcd050194d74a81/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /home/alvisy/.gradle/caches/9.3.0/transforms/ddfd24535cad62298bcd050194d74a81/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/27e363a5517818e466489187b4832b2a/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/27e363a5517818e466489187b4832b2a/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/88f2ee2503902dc1d00da651fb7539fc/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/88f2ee2503902dc1d00da651fb7539fc/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f7868b0fd6b65c763faf07349dbcaf64/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/f7868b0fd6b65c763faf07349dbcaf64/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/60aaab7a8a5b43ac323ef12cbf5578fe/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/60aaab7a8a5b43ac323ef12cbf5578fe/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/7b0a26604f2718ff7f983a78a80cd7ba/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/7b0a26604f2718ff7f983a78a80cd7ba/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/de9eee5d2004870bd222835e1c957fbd/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/de9eee5d2004870bd222835e1c957fbd/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/eeb245ed94ae1d2cdc395fa0cdfd33cc/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/eeb245ed94ae1d2cdc395fa0cdfd33cc/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/dfc066eb7a778e12e61bded5701a4aa2/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/dfc066eb7a778e12e61bded5701a4aa2/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/964db8eb0e4beb01ca2c6cc46c608784/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /home/alvisy/.gradle/caches/9.3.0/transforms/964db8eb0e4beb01ca2c6cc46c608784/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/9b96fad16245f2e47c73b9af487652f5/transformed/annotation-experimental-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/9b96fad16245f2e47c73b9af487652f5/transformed/annotation-experimental-1.3.0/AndroidManifest.xml:20:5-44
+	android:targetSdkVersion
+		INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alvisy/.gradle/caches/9.3.0/transforms/cae23e1149a7b3399ff353b77a203824/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/df59296ea876389277054f64f0a82122/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/5f7ef0536a873775ac3af3db5d279b11/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+permission#mg.turbobot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+uses-permission#mg.turbobot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/09ce1c1f64f61d79868a198484d8dc5a/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/59fcd9631851b9fb2f0e3b23f8b31111/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92

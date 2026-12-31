@@ -1,0 +1,4 @@
+#Thu Dec 31 10:18:06 EAT 2026
+base.0=/home/alvisy/projet/TurboBot_Source/app/build/intermediates/dex/debugAndroidTest/mergeProjectDexDebugAndroidTest/0/classes.dex
+path.0=0/classes.dex
+renamed.0=classes.dex

@@ -1,0 +1,239 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="mg.turbobot"
+4    platformBuildVersionCode="34"
+5    platformBuildVersionName="14"
+6    android:compileSdkVersion="34"
+7    android:compileSdkVersionCodename="14"
+8    android:versionCode="121"
+9    android:versionName="1.10.45" >
+10
+11    <uses-sdk
+11-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:10:5-12:40
+12        android:minSdkVersion="24"
+12-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:11:9-35
+13        android:targetSdkVersion="34" />
+13-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:12:9-38
+14
+15    <uses-permission android:name="android.permission.INTERNET" />
+15-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:13:5-66
+15-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:13:22-64
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:14:5-76
+16-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:14:22-74
+17    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+17-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:15:5-84
+17-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:15:22-82
+18
+19    <queries>
+19-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:16:5-34:15
+20        <intent>
+20-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:17:9-20:18
+21            <action android:name="android.intent.action.MAIN" />
+21-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:18:13-64
+21-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:18:21-62
+22
+23            <category android:name="android.intent.category.LAUNCHER" />
+23-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:19:13-72
+23-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:19:23-70
+24        </intent>
+25        <intent>
+25-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:21:9-24:18
+26            <action android:name="android.intent.action.VIEW" />
+26-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:22:13-64
+26-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:22:21-62
+27
+28            <data android:scheme="https" />
+28-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:23:13-43
+28-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:23:19-41
+29        </intent>
+30
+31        <package android:name="com.instagram.android" />
+31-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:25:9-56
+31-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:25:18-54
+32        <package android:name="com.instagram.lite" />
+32-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:26:9-53
+32-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:26:18-51
+33        <package android:name="com.zhiliaoapp.musically" />
+33-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:27:9-59
+33-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:27:18-57
+34        <package android:name="com.zhiliaoapp.musically.go" />
+34-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:28:9-62
+34-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:28:18-60
+35        <package android:name="com.ss.android.ugc.trill" />
+35-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:29:9-59
+35-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:29:18-57
+36        <package android:name="com.twitter.android" />
+36-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:30:9-54
+36-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:30:18-52
+37        <package android:name="com.twitter.android.lite" />
+37-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:31:9-59
+37-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:31:18-57
+38        <package android:name="com.facebook.katana" />
+38-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:32:9-54
+38-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:32:18-52
+39        <package android:name="com.facebook.lite" />
+39-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:33:9-52
+39-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:33:18-50
+40    </queries>
+41
+42    <permission
+42-->[androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/02441a673ea52f2555ce4dddf1fe4f18/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+43        android:name="mg.turbobot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+43-->[androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/02441a673ea52f2555ce4dddf1fe4f18/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+44        android:protectionLevel="signature" />
+44-->[androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/02441a673ea52f2555ce4dddf1fe4f18/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+45
+46    <uses-permission android:name="mg.turbobot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+46-->[androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/02441a673ea52f2555ce4dddf1fe4f18/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+46-->[androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/02441a673ea52f2555ce4dddf1fe4f18/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+47
+48    <application
+48-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:35:5-73:19
+49        android:allowBackup="false"
+49-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:40:9-36
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.9.0] /home/alvisy/.gradle/caches/9.3.0/transforms/02441a673ea52f2555ce4dddf1fe4f18/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+51        android:debuggable="true"
+51-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:39:9-34
+52        android:extractNativeLibs="false"
+52-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:42:9-42
+53        android:icon="@mipmap/ic_launcher"
+53-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:38:9-43
+54        android:label="@string/app_name"
+54-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:37:9-41
+55        android:roundIcon="@mipmap/ic_launcher_round"
+55-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:43:9-54
+56        android:supportsRtl="false"
+56-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:41:9-36
+57        android:theme="@style/AppTheme" >
+57-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:36:9-40
+58        <activity
+58-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:44:9-53:20
+59            android:name="mg.turbobot.ui.MainActivity"
+59-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:45:13-55
+60            android:exported="true"
+60-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:46:13-36
+61            android:screenOrientation="portrait"
+61-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:47:13-49
+62            android:windowSoftInputMode="adjustResize" >
+62-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:48:13-55
+63            <intent-filter>
+63-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:49:13-52:29
+64                <action android:name="android.intent.action.MAIN" />
+64-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:18:13-64
+64-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:18:21-62
+65
+66                <category android:name="android.intent.category.LAUNCHER" />
+66-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:19:13-72
+66-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:19:23-70
+67            </intent-filter>
+68        </activity>
+69        <activity
+69-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:54:9-60:57
+70            android:name="mg.turbobot.ui.TurboWebActivity"
+70-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:55:13-59
+71            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard"
+71-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:59:13-115
+72            android:exported="false"
+72-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:56:13-37
+73            android:launchMode="singleTask"
+73-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:57:13-44
+74            android:screenOrientation="portrait"
+74-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:58:13-49
+75            android:windowSoftInputMode="adjustResize" />
+75-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:60:13-55
+76
+77        <service
+77-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:61:9-72:19
+78            android:name="mg.turbobot.service.TurboBotService"
+78-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:63:13-63
+79            android:exported="false"
+79-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:65:13-37
+80            android:label="@string/service_label"
+80-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:62:13-50
+81            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+81-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:64:13-79
+82            <intent-filter>
+82-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:66:13-68:29
+83                <action android:name="android.accessibilityservice.AccessibilityService" />
+83-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:67:17-91
+83-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:67:25-89
+84            </intent-filter>
+85
+86            <meta-data
+86-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:69:13-71:65
+87                android:name="android.accessibilityservice"
+87-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:70:17-60
+88                android:resource="@xml/turbobot_accessibility" />
+88-->/home/alvisy/projet/TurboBot_Source/app/src/main/AndroidManifest.xml:71:17-63
+89        </service>
+90
+91        <provider
+91-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+92            android:name="androidx.startup.InitializationProvider"
+92-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+93            android:authorities="mg.turbobot.androidx-startup"
+93-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+94            android:exported="false" >
+94-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+95            <meta-data
+95-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+96                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+96-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+97                android:value="androidx.startup" />
+97-->[androidx.emoji2:emoji2:1.2.0] /home/alvisy/.gradle/caches/9.3.0/transforms/4ac79b9397f733ef5bc3779297a311b4/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+98            <meta-data
+98-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/604139ed62e2fa31535d5bfec368aec9/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+99                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+99-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/604139ed62e2fa31535d5bfec368aec9/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+100                android:value="androidx.startup" />
+100-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/alvisy/.gradle/caches/9.3.0/transforms/604139ed62e2fa31535d5bfec368aec9/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+101            <meta-data
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+102                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+103                android:value="androidx.startup" />
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+104        </provider>
+105
+106        <receiver
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+107            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+108            android:directBootAware="false"
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+109            android:enabled="true"
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+110            android:exported="true"
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+111            android:permission="android.permission.DUMP" >
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+112            <intent-filter>
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+113                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+114            </intent-filter>
+115            <intent-filter>
+115-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+116                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+117            </intent-filter>
+118            <intent-filter>
+118-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+119                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+120            </intent-filter>
+121            <intent-filter>
+121-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+122                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/alvisy/.gradle/caches/9.3.0/transforms/92dc9070c0299f6119d8e6a3f278dcb4/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+123            </intent-filter>
+124        </receiver>
+125    </application>
+126
+127</manifest>

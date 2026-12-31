@@ -1,0 +1,98 @@
+[
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable-nodpi_robot_logo.png.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable-nodpi/robot_logo.png"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_hud_play.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_hud_play.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/xml_turbobot_accessibility.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/xml/turbobot_accessibility.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable-nodpi_bg_app.jpg.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable-nodpi/bg_app.jpg"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/font_poppins_regular.ttf.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/font/poppins_regular.ttf"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_robot_foreground.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_robot_foreground.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_hud_pause.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_hud_pause.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/xml_backup_rules.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable-nodpi_ic_site_pr.png.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable-nodpi/ic_site_pr.png"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable-nodpi_ic_site_turbo.png.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable-nodpi/ic_site_turbo.png"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_hud_back.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_hud_back.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_hud_check.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_hud_check.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_launcher_monochrome.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_launcher_monochrome.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_robot_background.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_robot_background.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_hud_menu.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_hud_menu.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/mipmap_ic_launcher.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/mipmap/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/xml_data_extraction_rules.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_hud_stop.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_hud_stop.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/mipmap_ic_launcher_round.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/mipmap/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_chat.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_chat.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/font_poppins_semibold.ttf.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/font/poppins_semibold.ttf"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/drawable_ic_send.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/drawable/ic_send.xml"
+    },
+    {
+        "merged": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-debug-31:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/home/alvisy/.gradle/daemon/9.3.0/mg.turbobot.app-main-33:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    }
+]

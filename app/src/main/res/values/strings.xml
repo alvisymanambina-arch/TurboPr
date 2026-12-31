@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TurboPR</string>
+    <string name="service_description">Permet à TurboPR de lire l’écran de TurboAbonnes / PR.SOCIAL et d’Instagram et d’appuyer sur les boutons (tâche, Commencer, Suivre, Vérifier) uniquement quand vous activez la tâche. Aucune donnée n’est enregistrée ni envoyée.</string>
+    <string name="service_label">TurboPR</string>
+    <string name="speed_description">%1$s · ×%2$s — %3$s</string>
+    <string name="accessibility_disabled">● Accessibilité : désactivée</string>
+    <string name="accessibility_starting">● Accessibilité : activée, démarrage du service…</string>
+    <string name="accessibility_active">● Accessibilité : active</string>
+    <string name="webview_mode">Mode WebView : %1$s (toucher pour changer)</string>
+    <string name="enabled">activé</string>
+    <string name="disabled">désactivé</string>
+    <string name="today">aujourd\'hui</string>
+    <string name="today_count">%1$d</string>
+    <string name="today_count_limited">%1$d/%2$d</string>
+    <string name="session_tasks">tâches · session</string>
+    <string name="duration">durée</string>
+    <string name="hud_count">%1$d   %2$s</string>
+    <string name="hud_speed_factor">×%1$s</string>
+    <string name="hud_pause">PAUSE</string>
+    <plurals name="total_tasks">
+        <item quantity="one">Total cumulé : %1$d tâche validée</item>
+        <item quantity="other">Total cumulé : %1$d tâches validées</item>
+    </plurals>
+</resources>

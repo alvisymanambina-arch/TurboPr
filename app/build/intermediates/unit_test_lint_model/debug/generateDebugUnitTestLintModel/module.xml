@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/home/alvisy/projet/TurboBot_Source/app"
+    name=":app"
+    type="APP"
+    maven="TurboBot:app:unspecified"
+    agpVersion="8.9.0"
+    buildFolder="build"
+    bootClassPath="/home/alvisy/Android/Sdk/platforms/android-34/android.jar:/home/alvisy/Android/Sdk/build-tools/35.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="1.8"
+    compileTarget="android-34"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="debug"/>
+</lint-module>

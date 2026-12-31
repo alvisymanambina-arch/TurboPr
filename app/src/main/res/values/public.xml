@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="color" name="amber" id="0x7f010000" />
+    <public type="color" name="bg" id="0x7f010001" />
+    <public type="color" name="bg_light" id="0x7f010002" />
+    <public type="color" name="blue" id="0x7f010003" />
+    <public type="color" name="border" id="0x7f010004" />
+    <public type="color" name="card" id="0x7f010005" />
+    <public type="color" name="card_light" id="0x7f010006" />
+    <public type="color" name="cyan" id="0x7f010007" />
+    <public type="color" name="field" id="0x7f010008" />
+    <public type="color" name="green" id="0x7f010009" />
+    <public type="color" name="ink" id="0x7f01000a" />
+    <public type="color" name="muted" id="0x7f01000b" />
+    <public type="color" name="muted_light" id="0x7f01000c" />
+    <public type="color" name="orange" id="0x7f01000d" />
+    <public type="color" name="panel" id="0x7f01000e" />
+    <public type="color" name="pink" id="0x7f01000f" />
+    <public type="color" name="red" id="0x7f010010" />
+    <public type="color" name="text" id="0x7f010011" />
+    <public type="color" name="text_light" id="0x7f010012" />
+    <public type="color" name="violet" id="0x7f010013" />
+    <public type="drawable" name="bg_app" id="0x7f020000" />
+    <public type="drawable" name="ic_chat" id="0x7f020001" />
+    <public type="drawable" name="ic_hud_back" id="0x7f020002" />
+    <public type="drawable" name="ic_hud_check" id="0x7f020003" />
+    <public type="drawable" name="ic_hud_menu" id="0x7f020004" />
+    <public type="drawable" name="ic_hud_pause" id="0x7f020005" />
+    <public type="drawable" name="ic_hud_play" id="0x7f020006" />
+    <public type="drawable" name="ic_hud_stop" id="0x7f020007" />
+    <public type="drawable" name="ic_launcher_monochrome" id="0x7f020008" />
+    <public type="drawable" name="ic_send" id="0x7f020009" />
+    <public type="drawable" name="ic_site_pr" id="0x7f02000a" />
+    <public type="drawable" name="ic_site_turbo" id="0x7f02000b" />
+    <public type="drawable" name="robot_logo" id="0x7f02000c" />
+    <public type="mipmap" name="ic_launcher" id="0x7f030000" />
+    <public type="mipmap" name="ic_launcher_round" id="0x7f030003" />
+    <public type="string" name="app_name" id="0x7f040000" />
+    <public type="string" name="service_description" id="0x7f040001" />
+    <public type="string" name="service_label" id="0x7f040002" />
+    <public type="style" name="AppDialog" id="0x7f050000" />
+    <public type="style" name="AppDialogLight" id="0x7f050001" />
+    <public type="style" name="AppTheme" id="0x7f050002" />
+    <public type="style" name="AppThemeLight" id="0x7f050003" />
+    <public type="xml" name="turbobot_accessibility" id="0x7f060000" />
+</resources>

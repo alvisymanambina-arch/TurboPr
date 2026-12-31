@@ -1,0 +1,4 @@
+mg.turbobot.test.app-androidTest-0 /home/alvisy/projet/TurboBot_Source/app/build/generated/res/resValues/androidTest/debug
+mg.turbobot.test.app-mergeDebugAndroidTestResources-1 /home/alvisy/projet/TurboBot_Source/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+mg.turbobot.test.app-mergeDebugAndroidTestResources-2 /home/alvisy/projet/TurboBot_Source/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+mg.turbobot.test.app-debugAndroidTest-3 /home/alvisy/projet/TurboBot_Source/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources
