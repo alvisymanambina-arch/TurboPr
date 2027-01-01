@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="46dp"
+    android:width="46dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Inverted A (∀) symbol in VS Code blue. -->
+    <path
+        android:strokeColor="#1f9cf0"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M6,18 L18,18 M12,6 L8,18 M12,6 L16,18 M9,13 L15,13"/>
+</vector>

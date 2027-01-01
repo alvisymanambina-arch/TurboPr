@@ -19,6 +19,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -104,6 +105,7 @@ public class MainActivity extends Activity {
     private ImageView logo;
     private LinearLayout modePr;
     private LinearLayout modeTurbo;
+    private LinearLayout modeAviso;
     private GxViews.PowerButton power;
     private Prefs prefs;
     private FrameLayout rootFrame;
@@ -491,7 +493,7 @@ public class MainActivity extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         this.modeTurbo = modeTile("TURBO", "TurboAbonnes", "turbo");
         this.modePr = modeTile("PR.SOCIAL", "pr.social", "pr");
-        LinearLayout modeAviso = manualAvisoTile();
+        this.modeAviso = modeTile("AVISO", "manuel", "aviso");
         LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
         a.rightMargin = dp(4);
         LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
@@ -501,9 +503,9 @@ public class MainActivity extends Activity {
         c.leftMargin = dp(4);
         row.addView(this.modeTurbo, a);
         row.addView(this.modePr, b);
-        row.addView(modeAviso, c);
+        row.addView(this.modeAviso, c);
         linearLayout.addView(row);
-        TextView avisoHint = text("AVISO s'ouvre en manuel ; le robot reste arrêté.", 10, R.color.muted, ANIMATE_LOGO);
+        TextView avisoHint = text("AVISO s'ouvre dans le navigateur ; les tâches restent manuelles.", 10, R.color.muted, ANIMATE_LOGO);
         avisoHint.setPadding(dp(4), dp(5), dp(4), 0);
         linearLayout.addView(avisoHint);
         LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(MATCH, WRAP);
@@ -522,7 +524,7 @@ public class MainActivity extends Activity {
         a.setGravity(Gravity.CENTER);
         try {
             Drawable ic = ResourcesCompat.getDrawable(getResources(),
-                    "pr".equals(site) ? R.drawable.ic_site_pr : R.drawable.ic_site_turbo, getTheme());
+                    "pr".equals(site) ? R.drawable.ic_site_pr : ("aviso".equals(site) ? R.drawable.ic_site_aviso : R.drawable.ic_site_turbo), getTheme());
             ic.setBounds(0, 0, dp(46), dp(46));
             a.setCompoundDrawables(null, ic, null, null);
             a.setCompoundDrawablePadding(dp(6));
@@ -551,56 +553,12 @@ public class MainActivity extends Activity {
         return t;
     }
 
-    private LinearLayout manualAvisoTile() {
-        LinearLayout tile = new LinearLayout(this);
-        tile.setOrientation(LinearLayout.VERTICAL);
-        tile.setGravity(Gravity.CENTER);
-        tile.setPadding(dp(5), dp(13), dp(5), dp(12));
-        tile.setBackground(ripple(rounded(cTile(), 16, c(R.color.border), 1), 16));
-        tile.setElevation(dp(1));
-
-        TextView icon = text("A", 19, R.color.blue, true);
-        icon.setGravity(Gravity.CENTER);
-        icon.setBackground(rounded(tintBg(c(R.color.blue), -0.72f), 14, alpha(c(R.color.blue), 120), 1));
-        tile.addView(icon, new LinearLayout.LayoutParams(dp(42), dp(42)));
-
-        TextView title = text("AVISO", 14, R.color.text, true);
-        title.setGravity(Gravity.CENTER);
-        title.setPadding(0, dp(5), 0, 0);
-        tile.addView(title);
-        TextView subtitle = text("manuel", 10, R.color.muted, ANIMATE_LOGO);
-        subtitle.setGravity(Gravity.CENTER);
-        tile.addView(subtitle);
-        tile.setContentDescription("Ouvrir AVISO en mode manuel. Le robot n'exécute pas ces tâches.");
-        tile.setFocusable(true);
-        tile.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (TurboBotService.isRunning()) {
-                    MainActivity.this.toast("Arrêtez le robot avant d'ouvrir AVISO");
-                    return;
-                }
-                v.performHapticFeedback(1);
-                try {
-                    MainActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://aviso.bz/")));
-                } catch (Throwable th) {
-                    MainActivity.this.toast("Impossible d'ouvrir AVISO");
-                }
-            }
-        });
-        return tile;
-    }
-
     private void styleModes() {
-        boolean zIsPr = this.prefs.isPr();
+        String site = this.prefs.site();
         boolean zIsRunning = TurboBotService.isRunning();
-        int i = ((zIsPr ? 1 : 0) * 2) + (zIsRunning ? 1 : 0);
-        if (i == this.lastModeStyled) {
-            return;
-        }
-        this.lastModeStyled = i;
-        styleTile(this.modeTurbo, !zIsPr, c(R.color.cyan), c(R.color.blue), zIsRunning);
-        styleTile(this.modePr, zIsPr, c(R.color.orange), c(R.color.pink), zIsRunning);
+        styleTile(this.modeTurbo, "turbo".equals(site), c(R.color.cyan), c(R.color.blue), zIsRunning);
+        styleTile(this.modePr, "pr".equals(site), c(R.color.orange), c(R.color.pink), zIsRunning);
+        styleTile(this.modeAviso, "aviso".equals(site), c(R.color.amber), c(R.color.orange), zIsRunning);
     }
 
     private int shade(int color, float f) {
@@ -771,7 +729,7 @@ public class MainActivity extends Activity {
     }
 
     private void attachDraggableSettingsButton(final View button) {
-        final android.content.SharedPreferences pos = getSharedPreferences("turbopr_ui", MODE_PRIVATE);
+        final SharedPreferences pos = getSharedPreferences("turbopr_ui", MODE_PRIVATE);
         button.post(new Runnable() {
             @Override
             public void run() {
@@ -1884,7 +1842,7 @@ public class MainActivity extends Activity {
     }
 
     private String findSiteApp() {
-        String key = this.prefs.isPr() ? "prsocial" : "turboabonnes";
+        String key = this.prefs.isPr() ? "prsocial" : (this.prefs.isAviso() ? "aviso" : "turboabonnes");
         for (AppItem a : launcherApps()) {
             if (a.label.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "").contains(key)) {
                 return a.pkg;
@@ -1923,7 +1881,7 @@ public class MainActivity extends Activity {
             }
         }
         try {
-            Intent v = new Intent("android.intent.action.VIEW", Uri.parse(this.prefs.isPr() ? "https://pr.social/" : "https://app.turboabonnes.com/tasks"));
+            Intent v = new Intent("android.intent.action.VIEW", Uri.parse(this.prefs.isPr() ? "https://pr.social/" : (this.prefs.isAviso() ? "https://aviso.bz/" : "https://app.turboabonnes.com/tasks")));
             ResolveInfo ri = getPackageManager().resolveActivity(v, 65536);
             if (ri != null && ri.activityInfo != null && canLaunch(ri.activityInfo.packageName) && !"android".equals(ri.activityInfo.packageName)) {
                 this.prefs.setBrowserPkg(ri.activityInfo.packageName);
@@ -2156,7 +2114,7 @@ public class MainActivity extends Activity {
         if (this.statsTv != null) {
             this.statsTv.setText(this.prefs.statsText());
         }
-        int i7 = (zIsPr ? 2 : 0) + (zIsRunning ? 1 : 0);
+        int i7 = (zIsPr ? 2 : (this.prefs.isAviso() ? 4 : 0)) + (zIsRunning ? 1 : 0);
         if (i7 != this.toggleState) {
             this.toggleState = i7;
             stylePower(zIsRunning);
@@ -2170,22 +2128,22 @@ public class MainActivity extends Activity {
     }
 
     private void stylePower(boolean running) {
-        String str;
+        boolean manualAviso = this.prefs.isAviso() && !running;
         this.power.setOn(running);
-        this.tvPowerLabel.setText(running ? "ARRÊTER LE ROBOT" : "DÉMARRER LE ROBOT");
-        this.tvCommandBadge.setText(running ? "EN COURS" : "PRÊT À LANCER");
-        int badge = c(running ? R.color.pink : R.color.green);
+        this.tvPowerLabel.setText(running ? "ARRÊTER LE ROBOT" : (manualAviso ? "OUVRIR AVISO" : "DÉMARRER LE ROBOT"));
+        this.tvCommandBadge.setText(running ? "EN COURS" : (manualAviso ? "MODE MANUEL" : "PRÊT À LANCER"));
+        int badge = c(running ? R.color.pink : (manualAviso ? R.color.blue : R.color.green));
         this.tvCommandBadge.setTextColor(badge);
         this.tvCommandBadge.setBackground(rounded(tintBg(badge, -0.72f), 12, alpha(badge, 120), 1));
-        this.tvPowerLabel.setTextColor(c(running ? R.color.pink : R.color.green));
-        glowText(this.tvPowerLabel, dp(10), c(running ? R.color.red : R.color.green));
-        TextView textView = this.tvPowerHint;
+        this.tvPowerLabel.setTextColor(c(running ? R.color.pink : (manualAviso ? R.color.blue : R.color.green)));
+        glowText(this.tvPowerLabel, dp(10), c(running ? R.color.red : (manualAviso ? R.color.blue : R.color.green)));
         if (running) {
-            str = "Le robot travaille sur " + this.prefs.siteName() + ". Touchez pour arrêter.";
+            this.tvPowerHint.setText("Le robot travaille sur " + this.prefs.siteName() + ". Touchez pour arrêter.");
+        } else if (manualAviso) {
+            this.tvPowerHint.setText("AVISO s'ouvre dans le navigateur. Le robot n'exécute pas les tâches du site.");
         } else {
-            str = "Touchez le bouton : le robot ouvre " + this.prefs.siteName() + " et cherche automatiquement une tâche prise en charge.";
+            this.tvPowerHint.setText("Touchez le bouton : le robot ouvre " + this.prefs.siteName() + " et cherche automatiquement une tâche prise en charge.");
         }
-        textView.setText(str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2193,6 +2151,14 @@ public class MainActivity extends Activity {
         if (TurboBotService.isRunning()) {
             TurboBotService.stopBot("arrêt manuel");
             refresh();
+            return;
+        }
+        if (this.prefs.isAviso()) {
+            try {
+                startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://aviso.bz/")));
+            } catch (Throwable th) {
+                toast("Impossible d'ouvrir AVISO");
+            }
             return;
         }
         if (LicenseManager.ENFORCEMENT_ENABLED && !this.license.isActive()) {

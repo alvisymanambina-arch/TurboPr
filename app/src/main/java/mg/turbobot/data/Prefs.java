@@ -28,6 +28,7 @@ public final class Prefs {
     public static final String SAMPLE_COMMENTS = "Great post, really enjoyed this!\nLove the vibe of this one.\nNice shot, the colors are beautiful.\nThis is really well done, keep it up!\nAmazing content, thanks for sharing.\nSuch a cool idea, I like it a lot.\nVery inspiring, great work!\nThis made my day, well done.\nSolid post, looking forward to more.\nBeautiful composition, great job.\nThanks for sharing this, really nice.\nWow, this looks fantastic!\nReally like the style here.\nClean and simple, well done.\nThis is exactly what I needed to see today.\nGreat energy in this one.\nSuper quality, keep going!\nSuch a nice moment captured.\nImpressive work, congrats!\nNice content, I will follow for more.\nThe details here are great.\nReally creative, I like your approach.\nGood vibes all around.\nWell put together, thank you!\nThis is a great one, thanks.\nLooks awesome, nice job.\nHonestly one of the best I have seen today.\nLovely post, have a great day!\nVery cool, great job on this.\nFresh and original, I like it.\nGreat picture, love the light.\nThanks for the inspiration!\nThis is really good, well done.\nNice work, you should be proud.\nGreat message, thanks for posting.";
     public static final String SITE_PR = "pr";
     public static final String SITE_TURBO = "turbo";
+    public static final String SITE_AVISO = "aviso";
     public static final int ST_CANCEL = 4;
     public static final int ST_COMMENT = 3;
     public static final int ST_DONE = 0;
@@ -147,28 +148,41 @@ public final class Prefs {
     }
 
     public String site() {
-        return SITE_PR.equals(this.sp.getString("site", SITE_TURBO)) ? SITE_PR : SITE_TURBO;
+        String s = this.sp.getString("site", SITE_TURBO);
+        if (SITE_PR.equals(s)) return SITE_PR;
+        if (SITE_AVISO.equals(s)) return SITE_AVISO;
+        return SITE_TURBO;
     }
 
     public boolean isPr() {
         return SITE_PR.equals(site());
     }
 
+    public boolean isAviso() {
+        return SITE_AVISO.equals(site());
+    }
+
     public void setSite(String s) {
         SharedPreferences.Editor editorEdit = this.sp.edit();
-        String str = SITE_PR;
-        if (!SITE_PR.equals(s)) {
-            str = SITE_TURBO;
+        String str = SITE_TURBO;
+        if (SITE_PR.equals(s)) {
+            str = SITE_PR;
+        } else if (SITE_AVISO.equals(s)) {
+            str = SITE_AVISO;
         }
         editorEdit.putString("site", str).apply();
     }
 
     public String siteName() {
-        return isPr() ? "PR.SOCIAL" : "TurboAbonnes";
+        if (isPr()) return "PR.SOCIAL";
+        if (isAviso()) return "AVISO";
+        return "TurboAbonnes";
     }
 
     private String browserKey() {
-        return isPr() ? "browser_pr" : "browser";
+        if (isPr()) return "browser_pr";
+        if (isAviso()) return "browser_aviso";
+        return "browser";
     }
 
     public boolean netIg() {
