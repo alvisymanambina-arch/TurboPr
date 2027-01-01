@@ -21,8 +21,7 @@ import java.util.UUID;
 import mg.turbobot.util.NetTime;
 
 public final class LicenseManager {
-    // Temporary bypass; switch back on when token issuance is ready.
-    public static final boolean ENFORCEMENT_ENABLED = false;
+    public static final boolean ENFORCEMENT_ENABLED = true;
     public static final int ACTIVE = 1;
     public static final int A_ALREADY_USED = 4;
     public static final int A_BAD_FORMAT = 1;

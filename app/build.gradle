@@ -10,8 +10,8 @@ android {
         applicationId "mg.turbobot"
         minSdk 24
         targetSdk 34
-        versionCode 149
-        versionName "1.10.73"
+        versionCode 151
+        versionName "1.10.75"
     }
 
     buildTypes {
