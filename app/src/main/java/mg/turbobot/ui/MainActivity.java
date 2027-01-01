@@ -483,7 +483,7 @@ public class MainActivity extends Activity {
     private View buildModeSelector() {
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setOrientation(LinearLayout.VERTICAL);
-        TextView cap = text("CHOISIS TON MODE", 11, R.color.muted, true);
+        TextView cap = text("PLATEFORMES", 11, R.color.muted, true);
         cap.setLetterSpacing(0.10f);
         cap.setPadding(dp(4), 0, 0, dp(6));
         linearLayout.addView(cap);
@@ -491,13 +491,21 @@ public class MainActivity extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         this.modeTurbo = modeTile("TURBO", "TurboAbonnes", "turbo");
         this.modePr = modeTile("PR.SOCIAL", "pr.social", "pr");
+        LinearLayout modeAviso = manualAvisoTile();
         LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
-        a.rightMargin = dp(6);
+        a.rightMargin = dp(4);
         LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
-        b.leftMargin = dp(6);
+        b.leftMargin = dp(4);
+        b.rightMargin = dp(4);
+        LinearLayout.LayoutParams c = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
+        c.leftMargin = dp(4);
         row.addView(this.modeTurbo, a);
         row.addView(this.modePr, b);
+        row.addView(modeAviso, c);
         linearLayout.addView(row);
+        TextView avisoHint = text("AVISO s'ouvre en manuel ; le robot reste arrêté.", 10, R.color.muted, ANIMATE_LOGO);
+        avisoHint.setPadding(dp(4), dp(5), dp(4), 0);
+        linearLayout.addView(avisoHint);
         LinearLayout.LayoutParams wl = new LinearLayout.LayoutParams(MATCH, WRAP);
         wl.bottomMargin = dp(8);
         linearLayout.setLayoutParams(wl);
@@ -541,6 +549,46 @@ public class MainActivity extends Activity {
             }
         });
         return t;
+    }
+
+    private LinearLayout manualAvisoTile() {
+        LinearLayout tile = new LinearLayout(this);
+        tile.setOrientation(LinearLayout.VERTICAL);
+        tile.setGravity(Gravity.CENTER);
+        tile.setPadding(dp(5), dp(13), dp(5), dp(12));
+        tile.setBackground(ripple(rounded(cTile(), 16, c(R.color.border), 1), 16));
+        tile.setElevation(dp(1));
+
+        TextView icon = text("A", 19, R.color.blue, true);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(rounded(tintBg(c(R.color.blue), -0.72f), 14, alpha(c(R.color.blue), 120), 1));
+        tile.addView(icon, new LinearLayout.LayoutParams(dp(42), dp(42)));
+
+        TextView title = text("AVISO", 14, R.color.text, true);
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, dp(5), 0, 0);
+        tile.addView(title);
+        TextView subtitle = text("manuel", 10, R.color.muted, ANIMATE_LOGO);
+        subtitle.setGravity(Gravity.CENTER);
+        tile.addView(subtitle);
+        tile.setContentDescription("Ouvrir AVISO en mode manuel. Le robot n'exécute pas ces tâches.");
+        tile.setFocusable(true);
+        tile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (TurboBotService.isRunning()) {
+                    MainActivity.this.toast("Arrêtez le robot avant d'ouvrir AVISO");
+                    return;
+                }
+                v.performHapticFeedback(1);
+                try {
+                    MainActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://aviso.bz/")));
+                } catch (Throwable th) {
+                    MainActivity.this.toast("Impossible d'ouvrir AVISO");
+                }
+            }
+        });
+        return tile;
     }
 
     private void styleModes() {
@@ -1177,21 +1225,6 @@ public class MainActivity extends Activity {
             }
         });
         app.addView(this.btnWebOpen);
-        app.addView(outlineButton("Ouvrir AVISO (mode manuel)", R.color.blue, new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (TurboBotService.isRunning()) {
-                    MainActivity.this.toast("Arrêtez le robot avant d'ouvrir AVISO");
-                    return;
-                }
-                try {
-                    MainActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://aviso.bz/")));
-                } catch (Throwable th) {
-                    MainActivity.this.toast("Impossible d'ouvrir AVISO");
-                }
-            }
-        }));
-        app.addView(text("Les vidéos YouTube, abonnements et courriers AVISO restent à effectuer manuellement.", 10, R.color.muted, ANIMATE_LOGO));
         this.btnWebToggle = outlineButton("Mode WebView", R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.28
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
