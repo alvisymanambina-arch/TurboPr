@@ -12,6 +12,7 @@ import java.util.Locale;
 
 public final class LicenseCodec {
     public static final String B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    private static final String DEVICE_CODE_PREFIX = "TB-";
     public static final int BAD_FORMAT = 1;
     public static final int BAD_SIGNATURE = 2;
     public static final long DATE_BASE_EPOCH_DAY = 18262;
@@ -432,26 +433,61 @@ public final class LicenseCodec {
     }
 
     public static String deviceCode(byte[] tag) {
-        String h = hex(tag).toUpperCase(Locale.ROOT);
-        return h.substring(OK, VERSION_UNTIL) + "-" + h.substring(VERSION_UNTIL, 8);
+        if (tag == null || tag.length != VERSION_UNTIL) {
+            throw new IllegalArgumentException("device : 4 octets");
+        }
+        long value = ((tag[OK] & 255L) << 24) | ((tag[1] & 255L) << 16)
+                | ((tag[2] & 255L) << 8) | (tag[VERSION] & 255L);
+        String digits = String.format(Locale.ROOT, "%010d", Long.valueOf(value));
+        int check = decimalCheckDigit(digits);
+        return digits.substring(OK, 5) + "-" + digits.substring(5, 10) + "-" + check;
     }
 
     public static byte[] parseDeviceCode(String text) {
         if (text == null) {
             return null;
         }
+        String normalized = text.trim().toUpperCase(Locale.ROOT);
+        if (normalized.startsWith(DEVICE_CODE_PREFIX)) {
+            normalized = normalized.substring(DEVICE_CODE_PREFIX.length());
+        }
         StringBuilder sb = new StringBuilder();
-        for (int i = OK; i < text.length(); i++) {
-            char c = text.charAt(i);
+        for (int i = OK; i < normalized.length(); i++) {
+            char c = normalized.charAt(i);
             if (c != '-' && !Character.isWhitespace(c)) {
-                sb.append(Character.toUpperCase(c));
+                sb.append(c);
             }
         }
-        int i2 = sb.length();
-        if (i2 != 8) {
+        byte[] out = new byte[VERSION_UNTIL];
+        if (sb.length() == 11) {
+            String digits = sb.toString();
+            for (int i = OK; i < digits.length(); i++) {
+                if (!Character.isDigit(digits.charAt(i))) {
+                    return null;
+                }
+            }
+            String payload = digits.substring(OK, 10);
+            if (digits.charAt(10) - '0' != decimalCheckDigit(payload)) {
+                return null;
+            }
+            long value;
+            try {
+                value = Long.parseLong(payload);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+            if (value > 4294967295L) {
+                return null;
+            }
+            out[OK] = (byte) (value >>> 24);
+            out[1] = (byte) (value >>> 16);
+            out[2] = (byte) (value >>> 8);
+            out[VERSION] = (byte) value;
+            return out;
+        }
+        if (sb.length() != 8) {
             return null;
         }
-        byte[] out = new byte[VERSION_UNTIL];
         for (int i3 = OK; i3 < VERSION_UNTIL; i3++) {
             int hi = Character.digit(sb.charAt(i3 * 2), 16);
             int lo = Character.digit(sb.charAt((i3 * 2) + 1), 16);
@@ -461,6 +497,23 @@ public final class LicenseCodec {
             out[i3] = (byte) ((hi << VERSION_UNTIL) | lo);
         }
         return out;
+    }
+
+    private static int decimalCheckDigit(String digits) {
+        int sum = OK;
+        boolean doubleDigit = true;
+        for (int i = digits.length() - 1; i >= OK; i--) {
+            int digit = digits.charAt(i) - '0';
+            if (doubleDigit) {
+                digit *= 2;
+                if (digit > 9) {
+                    digit -= 9;
+                }
+            }
+            sum += digit;
+            doubleDigit = !doubleDigit;
+        }
+        return (10 - (sum % 10)) % 10;
     }
 
     public static String hex(byte[] b) {

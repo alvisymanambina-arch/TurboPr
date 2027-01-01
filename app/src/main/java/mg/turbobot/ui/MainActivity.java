@@ -2217,7 +2217,7 @@ public class MainActivity extends Activity {
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = text("Activation de licence", 19, R.color.text, true);
+        TextView title = text("Licence TurboPR", 20, R.color.text, true);
         header.addView(title, new LinearLayout.LayoutParams(0, WRAP, 1.0f));
         Button close = outlineButton("Fermer", R.color.cyan, new View.OnClickListener() {
             @Override
@@ -2254,17 +2254,23 @@ public class MainActivity extends Activity {
         this.tvLicInfo.setPadding(dp(2), dp(5), dp(2), dp(10));
         card.addView(this.tvLicStatus);
         card.addView(this.tvLicInfo);
-        this.tvDevice = text("", 13, R.color.text, true);
-        this.tvDevice.setPadding(dp(2), dp(5), dp(2), dp(4));
-        this.tvDevice.setContentDescription("Code appareil. Touchez pour le copier.");
+        TextView deviceLabel = text("CODE APPAREIL", 10, R.color.muted, true);
+        deviceLabel.setLetterSpacing(0.08f);
+        deviceLabel.setPadding(dp(2), dp(5), dp(2), dp(6));
+        card.addView(deviceLabel);
+        LinearLayout deviceTile = new LinearLayout(this);
+        deviceTile.setOrientation(LinearLayout.VERTICAL);
+        deviceTile.setGravity(Gravity.CENTER);
+        deviceTile.setBackground(rounded(cTile(), 14, c(R.color.border), 1));
+        deviceTile.setPadding(dp(12), dp(13), dp(12), dp(13));
+        this.tvDevice = text("", 19, R.color.cyan, true);
+        this.tvDevice.setGravity(Gravity.CENTER);
+        this.tvDevice.setLetterSpacing(0.035f);
+        this.tvDevice.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+        this.tvDevice.setContentDescription("Code appareil");
         this.tvDevice.setTextIsSelectable(true);
-        this.tvDevice.setOnClickListener(new View.OnClickListener() { // from class: mg.turbobot.MainActivity.37
-            @Override // android.view.View.OnClickListener
-            public void onClick(View v) {
-                MainActivity.this.copyText("TurboPR", MainActivity.this.license.deviceCode());
-                MainActivity.this.toast("Code appareil copié");
-            }
-        });
+        deviceTile.addView(this.tvDevice, new LinearLayout.LayoutParams(MATCH, WRAP));
+        card.addView(deviceTile);
         Button copyCode = ghostButton("Copier le code appareil", new View.OnClickListener() { // from class: mg.turbobot.MainActivity.38
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
@@ -2273,8 +2279,10 @@ public class MainActivity extends Activity {
             }
         });
         copyCode.setContentDescription("Copier le code appareil dans le presse-papiers");
-        card.addView(this.tvDevice);
         card.addView(copyCode);
+        TextView deviceHint = text("Envoyez ce code à l'administrateur pour recevoir un jeton lié à cet appareil.", 11, R.color.muted, ANIMATE_LOGO);
+        deviceHint.setPadding(dp(2), dp(2), dp(2), dp(4));
+        card.addView(deviceHint);
         TextView tokenLabel = text("JETON DE LICENCE", 11, R.color.text, true);
         tokenLabel.setPadding(dp(2), dp(10), 0, dp(4));
         card.addView(tokenLabel);
@@ -2378,7 +2386,7 @@ public class MainActivity extends Activity {
             this.tvLicInfo.setText(info);
         }
         this.tvLicStatus.setContentDescription(title + ". " + info);
-        String dev = "Code appareil : " + this.license.deviceCode();
+        String dev = this.license.deviceCode();
         if (!dev.contentEquals(this.tvDevice.getText())) {
             this.tvDevice.setText(dev);
         }

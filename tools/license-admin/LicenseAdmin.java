@@ -111,7 +111,7 @@ public final class LicenseAdmin {
         }
         byte[] device = LicenseCodec.parseDeviceCode(deviceCode);
         if (device == null) {
-            throw new IllegalArgumentException("code appareil invalide; format attendu : TB-1234-ABCD");
+            throw new IllegalArgumentException("code appareil invalide; format attendu : TB-12345-67890-1");
         }
 
         byte[] privateDer = readPkcs8(privatePath);

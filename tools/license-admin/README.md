@@ -24,7 +24,7 @@ Ny famoronana key pair vaovao dia manova ny public key ampiasain'ny app. Mila am
 ## Mamorona jeton
 
 ```sh
-java -cp /tmp/turbopr-license-admin LicenseAdmin issue /home/alvisy/.config/turbopr-license/private.pem TB-1234-ABCD 30
+java -cp /tmp/turbopr-license-admin LicenseAdmin issue /home/alvisy/.config/turbopr-license/private.pem TB-12345-67890-1 30
 ```
 
-Soloy amin'ny code appareil tena izy sy ny isan'ny andro irina ny `TB-1234-ABCD` sy `30`. Alefaso amin'ny utilisateur ilay jeton asehon'ny baiko farany.
+Soloy amin'ny code appareil tena izy sy ny isan'ny andro irina ny `TB-12345-67890-1` sy `30`. Ekena koa ny code taloha `TB-ABCD-EF12`. Alefaso amin'ny utilisateur ilay jeton asehon'ny baiko farany.
