@@ -1177,6 +1177,21 @@ public class MainActivity extends Activity {
             }
         });
         app.addView(this.btnWebOpen);
+        app.addView(outlineButton("Ouvrir AVISO (mode manuel)", R.color.blue, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (TurboBotService.isRunning()) {
+                    MainActivity.this.toast("Arrêtez le robot avant d'ouvrir AVISO");
+                    return;
+                }
+                try {
+                    MainActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://aviso.bz/")));
+                } catch (Throwable th) {
+                    MainActivity.this.toast("Impossible d'ouvrir AVISO");
+                }
+            }
+        }));
+        app.addView(text("Les vidéos YouTube, abonnements et courriers AVISO restent à effectuer manuellement.", 10, R.color.muted, ANIMATE_LOGO));
         this.btnWebToggle = outlineButton("Mode WebView", R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.28
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
