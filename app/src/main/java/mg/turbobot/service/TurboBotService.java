@@ -204,6 +204,7 @@ public class TurboBotService extends AccessibilityService {
     private long lastIgOpenAt;
     private long lastLaunchAt;
     private long lastLicenseCheck;
+    private LicenseManager license;
     private long lastMagCheck;
     private long lastProgressAt;
     private long lastRecoverAt;
@@ -889,7 +890,7 @@ public class TurboBotService extends AccessibilityService {
         this.prefs = new Prefs(this);
         this.hudRegular = ResourcesCompat.getFont(this, R.font.poppins_regular);
         this.hudBold = ResourcesCompat.getFont(this, R.font.poppins_semibold);
-        LicenseManager license = new LicenseManager(this);
+        this.license = new LicenseManager(this);
         instance = this;
         status = "Service prêt";
         log("Service d'accessibilité connecté");
@@ -945,6 +946,14 @@ public class TurboBotService extends AccessibilityService {
     /* JADX INFO: Access modifiers changed from: private */
     public boolean startInternal() {
         if (this.handler == null || this.prefs == null) {
+            return false;
+        }
+        if (this.license == null) {
+            this.license = new LicenseManager(this);
+        }
+        if (!this.license.isActive()) {
+            status = "Licence requise ou expirée";
+            log("Démarrage refusé : licence absente, expirée ou invalide");
             return false;
         }
         if (this.running) {
@@ -1365,6 +1374,10 @@ public class TurboBotService extends AccessibilityService {
             long nowTick = SystemClock.uptimeMillis();
             if (nowTick - this.lastLicenseCheck >= 15000) {
                 this.lastLicenseCheck = nowTick;
+                if (this.license == null || !this.license.isActive()) {
+                    stopInternal("licence expirée ou invalide");
+                    return;
+                }
             }
             if (this.paused) {
                 this.lastProgressAt = SystemClock.uptimeMillis();

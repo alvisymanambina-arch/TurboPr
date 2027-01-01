@@ -78,12 +78,12 @@ import java.util.Map;
 @SuppressLint({"NewApi", "LocalSuppress", "DiscouragedApi"})
 public class MainActivity extends Activity {
     private static final boolean ANIMATE_LOGO = false;
-    private static final String CONTACT_NUMBER = "261322064574";
+    private static final String CONTACT_NUMBER = "261340181327";
     private Typeface GX;
     private Typeface GX_BOLD;
     private static final String[] KNOWN_BROWSERS = {"com.android.chrome", "com.chrome.beta", "com.sec.android.app.sbrowser", "org.mozilla.firefox", "com.brave.browser", "com.microsoft.emmx", "com.opera.browser", "com.opera.mini.native", "com.kiwibrowser.browser", "com.vivaldi.browser", "com.duckduckgo.mobile.android"};
     private static final int MATCH = -1;
-    private static final String TELEGRAM_USER = "afreebotelegram";
+    private static final String TELEGRAM_USER = "NestorAlvisy";
     private static final int WRAP = -2;
     private static boolean reopenSettings;
     private Button btnBattery;
@@ -98,6 +98,7 @@ public class MainActivity extends Activity {
     private AnimatorSet floatAnim;
     private LicenseManager license;
     private View licenseCardView;
+    private View licensePanel;
     private boolean light;
     private LinearLayout logCard;
     private ImageView logo;
@@ -134,6 +135,7 @@ public class MainActivity extends Activity {
     private final TextView[] stepChips = new TextView[5];
     private int toggleState = MATCH;
     private int pillColor = 0;
+    private int licenseStatusColor;
     private int lastPhase = WRAP;
     private int lastModeStyled = MATCH;
     private SeekBar speedSeek;
@@ -192,7 +194,9 @@ public class MainActivity extends Activity {
 
     @Override // android.app.Activity
     public void onBackPressed() {
-        if (this.settingsOpen) {
+        if (this.licensePanel != null && this.licensePanel.getVisibility() == View.VISIBLE) {
+            closeLicensePanel();
+        } else if (this.settingsOpen) {
             closeSettings();
         } else {
             super.onBackPressed();
@@ -365,6 +369,11 @@ public class MainActivity extends Activity {
         this.settingsPanel = spWrap;
         this.settingsPanel.setVisibility(View.GONE);
         this.rootFrame.addView(this.settingsPanel, new FrameLayout.LayoutParams(MATCH, MATCH));
+        if (LicenseManager.ENFORCEMENT_ENABLED) {
+            this.licensePanel = buildLicensePanel();
+            this.licensePanel.setVisibility(View.GONE);
+            this.rootFrame.addView(this.licensePanel, new FrameLayout.LayoutParams(MATCH, MATCH));
+        }
         return this.rootFrame;
     }
 
@@ -448,7 +457,19 @@ public class MainActivity extends Activity {
         this.logo = new ImageView(this);
         this.logo.setImageResource(R.drawable.ic_robot_foreground);
         this.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        this.logo.setContentDescription("Sary robot TurboPR mihetsiketsika");
+        this.logo.setContentDescription(LicenseManager.ENFORCEMENT_ENABLED
+                ? "Robot TurboPR mihetsiketsika. Tsindrio hanokatra ny activation licence."
+                : "Sary robot TurboPR mihetsiketsika");
+        if (LicenseManager.ENFORCEMENT_ENABLED) {
+            this.logo.setFocusable(true);
+            this.logo.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    v.performHapticFeedback(1);
+                    MainActivity.this.showLicensePanel();
+                }
+            });
+        }
         LinearLayout.LayoutParams robotLp = new LinearLayout.LayoutParams(dp(94), dp(112));
         robotLp.leftMargin = dp(8);
         row.addView(this.logo, robotLp);
@@ -2095,6 +2116,9 @@ public class MainActivity extends Activity {
         if (this.logCard != null && this.logCard.getVisibility() == View.VISIBLE) {
             this.tvLog.setText(TurboBotService.logText());
         }
+        if (LicenseManager.ENFORCEMENT_ENABLED) {
+            updateLicenseCard();
+        }
     }
 
     private void stylePower(boolean running) {
@@ -2123,6 +2147,11 @@ public class MainActivity extends Activity {
             refresh();
             return;
         }
+        if (LicenseManager.ENFORCEMENT_ENABLED && !this.license.isActive()) {
+            showLicensePanel();
+            toast("Activez une licence valide avant de démarrer le robot.");
+            return;
+        }
         if (!isServiceEnabled()) {
             showAccessibilityDialog();
             return;
@@ -2149,16 +2178,85 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void showLicensePanel() {
+        if (this.licensePanel == null) {
+            return;
+        }
+        updateLicenseCard();
+        if (this.fabView != null) {
+            this.fabView.setVisibility(View.GONE);
+        }
+        this.licensePanel.setVisibility(View.VISIBLE);
+        this.licensePanel.bringToFront();
+    }
+
+    private void closeLicensePanel() {
+        if (this.etToken != null) {
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(this.etToken.getWindowToken(), 0);
+            }
+            this.etToken.clearFocus();
+        }
+        if (this.licensePanel != null) {
+            this.licensePanel.setVisibility(View.GONE);
+        }
+        if (!this.settingsOpen && this.fabView != null) {
+            this.fabView.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private View buildLicensePanel() {
+        FrameLayout panel = new FrameLayout(this);
+        panel.setBackgroundColor(c(R.color.bg));
+        addAppBackground(panel);
+
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(18), dp(18), dp(18), dp(12));
+
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = text("Activation de licence", 19, R.color.text, true);
+        header.addView(title, new LinearLayout.LayoutParams(0, WRAP, 1.0f));
+        Button close = outlineButton("Fermer", R.color.cyan, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                closeLicensePanel();
+            }
+        });
+        close.setContentDescription("Fermer l'activation et revenir à l'accueil");
+        header.addView(close);
+        content.addView(header);
+
+        ScrollView licenseScroll = new ScrollView(this);
+        licenseScroll.setFillViewport(ANIMATE_LOGO);
+        licenseScroll.setVerticalScrollBarEnabled(ANIMATE_LOGO);
+        this.licenseCardView = buildLicenseCard();
+        licenseScroll.addView(this.licenseCardView, new ScrollView.LayoutParams(MATCH, WRAP));
+        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(MATCH, 0, 1.0f);
+        scrollLp.topMargin = dp(10);
+        content.addView(licenseScroll, scrollLp);
+
+        panel.addView(content, new FrameLayout.LayoutParams(MATCH, MATCH));
+        return panel;
+    }
+
     private View buildLicenseCard() {
         LinearLayout card = card();
-        card.addView(sectionTitle("Licence", R.color.green));
+        card.addView(sectionTitle("ÉTAT DE LA LICENCE", R.color.green));
         this.tvLicStatus = text("", 14, R.color.amber, true);
+        this.tvLicStatus.setPadding(dp(12), dp(9), dp(12), dp(9));
+        this.tvLicStatus.setMinHeight(dp(42));
+        this.tvLicStatus.setGravity(Gravity.CENTER_VERTICAL);
+        this.tvLicStatus.setContentDescription("État de la licence");
         this.tvLicInfo = text("", 12, R.color.muted, ANIMATE_LOGO);
-        this.tvLicInfo.setPadding(0, dp(4), 0, 0);
+        this.tvLicInfo.setPadding(dp(2), dp(5), dp(2), dp(10));
         card.addView(this.tvLicStatus);
         card.addView(this.tvLicInfo);
-        this.tvDevice = text("", 14, R.color.text, true);
-        this.tvDevice.setPadding(0, dp(8), 0, dp(4));
+        this.tvDevice = text("", 13, R.color.text, true);
+        this.tvDevice.setPadding(dp(2), dp(5), dp(2), dp(4));
+        this.tvDevice.setContentDescription("Code appareil. Touchez pour le copier.");
         this.tvDevice.setTextIsSelectable(true);
         this.tvDevice.setOnClickListener(new View.OnClickListener() { // from class: mg.turbobot.MainActivity.37
             @Override // android.view.View.OnClickListener
@@ -2167,39 +2265,46 @@ public class MainActivity extends Activity {
                 MainActivity.this.toast("Code appareil copié");
             }
         });
-        card.addView(this.tvDevice);
-        card.addView(ghostButton("Copier mon code appareil", new View.OnClickListener() { // from class: mg.turbobot.MainActivity.38
+        Button copyCode = ghostButton("Copier le code appareil", new View.OnClickListener() { // from class: mg.turbobot.MainActivity.38
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 MainActivity.this.copyText("TurboPR", MainActivity.this.license.deviceCode());
                 MainActivity.this.toast("Code appareil copié");
             }
-        }));
+        });
+        copyCode.setContentDescription("Copier le code appareil dans le presse-papiers");
+        card.addView(this.tvDevice);
+        card.addView(copyCode);
+        TextView tokenLabel = text("JETON DE LICENCE", 11, R.color.text, true);
+        tokenLabel.setPadding(dp(2), dp(10), 0, dp(4));
+        card.addView(tokenLabel);
         this.etToken = new EditText(this);
-        this.etToken.setHint("Collez votre jeton ici");
+        this.etToken.setHint("Collez le jeton reçu ici");
         this.etToken.setHintTextColor(c(R.color.muted));
         this.etToken.setTextColor(c(R.color.text));
         this.etToken.setTextSize(12.0f);
         this.etToken.setTypeface(this.GX);
         this.etToken.setInputType(655361);
         this.etToken.setMinLines(3);
+        this.etToken.setMaxLines(6);
         this.etToken.setGravity(Gravity.TOP | Gravity.START);
         this.etToken.setPadding(dp(14), dp(12), dp(14), dp(12));
+        this.etToken.setContentDescription("Champ de saisie du jeton de licence");
         StateListDrawable bg = new StateListDrawable();
         bg.addState(new int[]{android.R.attr.state_focused}, rounded(c(R.color.field), 12, c(R.color.green), 2));
         bg.addState(new int[0], rounded(c(R.color.field), 12, c(R.color.border), 1));
         this.etToken.setBackground(bg);
-        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(MATCH, WRAP);
-        ep.topMargin = dp(10);
-        card.addView(this.etToken, ep);
-        card.addView(primaryButton("Activer le jeton", R.color.green, R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.39
+        card.addView(this.etToken, new LinearLayout.LayoutParams(MATCH, WRAP));
+        Button activate = primaryButton("Vérifier et activer le jeton", R.color.green, R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.39
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 MainActivity.this.onActivateToken();
             }
-        }));
-        TextView ask = text("Demander un jeton :", 12, R.color.muted, ANIMATE_LOGO);
-        ask.setPadding(0, dp(10), 0, 0);
+        });
+        activate.setContentDescription("Vérifier puis activer le jeton saisi");
+        card.addView(activate);
+        TextView ask = text("Besoin d'un jeton ? Envoyez ce code appareil :", 12, R.color.muted, ANIMATE_LOGO);
+        ask.setPadding(dp(2), dp(10), 0, 0);
         card.addView(ask);
         card.addView(withIcon(outlineButton("WhatsApp", R.color.green, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.40
             @Override // android.view.View.OnClickListener
@@ -2213,10 +2318,10 @@ public class MainActivity extends Activity {
                 MainActivity.this.openTelegram();
             }
         }), R.drawable.ic_send, c(R.color.cyan)));
-        TextView num = text("WhatsApp +261322064574  ·  Telegram @afreebotelegram", 12, R.color.muted, ANIMATE_LOGO);
-        num.setGravity(Gravity.CENTER);
-        num.setPadding(0, dp(2), 0, 0);
-        card.addView(num);
+        TextView contacts = text("+" + CONTACT_NUMBER + "  ·  @" + TELEGRAM_USER, 12, R.color.muted, ANIMATE_LOGO);
+        contacts.setGravity(Gravity.CENTER);
+        contacts.setPadding(0, dp(3), 0, 0);
+        card.addView(contacts);
         return card;
     }
 
@@ -2263,10 +2368,16 @@ public class MainActivity extends Activity {
         if (!title.contentEquals(this.tvLicStatus.getText())) {
             this.tvLicStatus.setText(title);
         }
-        this.tvLicStatus.setTextColor(c(color));
+        int statusColor = c(color);
+        if (this.licenseStatusColor != statusColor) {
+            this.licenseStatusColor = statusColor;
+            this.tvLicStatus.setTextColor(statusColor);
+            this.tvLicStatus.setBackground(rounded(tintBg(statusColor, -0.72f), 12, alpha(statusColor, 120), 1));
+        }
         if (!info.contentEquals(this.tvLicInfo.getText())) {
             this.tvLicInfo.setText(info);
         }
+        this.tvLicStatus.setContentDescription(title + ". " + info);
         String dev = "Code appareil : " + this.license.deviceCode();
         if (!dev.contentEquals(this.tvDevice.getText())) {
             this.tvDevice.setText(dev);
@@ -2277,10 +2388,18 @@ public class MainActivity extends Activity {
     public void onActivateToken() {
         final String token = this.etToken.getText().toString().trim();
         if (token.isEmpty()) {
+            this.etToken.setError("Collez le jeton reçu avant de continuer");
+            this.etToken.requestFocus();
             toast("Collez d'abord le jeton");
-        } else {
-            final AlertDialog wait = new AlertDialog.Builder(this).setTitle("Activation…").setMessage("Vérification du jeton et de la date en ligne.").setCancelable(ANIMATE_LOGO).show();
-            new Thread(new Runnable() { // from class: mg.turbobot.MainActivity.42
+            return;
+        }
+        this.etToken.setError(null);
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            imm.hideSoftInputFromWindow(this.etToken.getWindowToken(), 0);
+        }
+        final AlertDialog wait = new AlertDialog.Builder(this).setTitle("Activation…").setMessage("Vérification du jeton et de la date en ligne.").setCancelable(ANIMATE_LOGO).show();
+        new Thread(new Runnable() { // from class: mg.turbobot.MainActivity.42
                 @Override // java.lang.Runnable
                 public void run() {
                     int res;
@@ -2309,7 +2428,6 @@ public class MainActivity extends Activity {
                     });
                 }
             }, "turbobot-activate").start();
-        }
     }
 
     private String tokenRequestMessage() {
@@ -2319,7 +2437,7 @@ public class MainActivity extends Activity {
     /* JADX INFO: Access modifiers changed from: private */
     public void openWhatsApp() {
         try {
-            Uri u = Uri.parse("https://wa.me/261322064574?text=" + Uri.encode(tokenRequestMessage()));
+            Uri u = Uri.parse("https://wa.me/" + CONTACT_NUMBER + "?text=" + Uri.encode(tokenRequestMessage()));
             startActivity(new Intent("android.intent.action.VIEW", u));
         } catch (Throwable th) {
             toast("Impossible d'ouvrir WhatsApp");
@@ -2331,10 +2449,10 @@ public class MainActivity extends Activity {
         copyText("TurboPR", tokenRequestMessage());
         toast("Message copié : collez-le dans Telegram");
         try {
-            startActivity(new Intent("android.intent.action.VIEW", Uri.parse("tg://resolve?domain=afreebotelegram")));
+            startActivity(new Intent("android.intent.action.VIEW", Uri.parse("tg://resolve?domain=" + TELEGRAM_USER)));
         } catch (Throwable th) {
             try {
-                startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://t.me/afreebotelegram")));
+                startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://t.me/" + TELEGRAM_USER)));
             } catch (Throwable th2) {
                 toast("Impossible d'ouvrir Telegram");
             }
