@@ -118,7 +118,7 @@ public final class LicenseManager {
     }
 
     public String deviceCode() {
-        return "TB-" + LicenseCodec.deviceCode(deviceTag());
+        return "AMN-" + LicenseCodec.deviceCode(deviceTag());
     }
 
     public static final class State {

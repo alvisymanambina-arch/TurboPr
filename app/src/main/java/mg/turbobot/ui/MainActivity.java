@@ -2213,12 +2213,20 @@ public class MainActivity extends Activity {
 
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(18), dp(18), dp(18), dp(12));
+        content.setPadding(dp(16), dp(14), dp(16), dp(10));
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = text("Licence TurboPR", 20, R.color.text, true);
-        header.addView(title, new LinearLayout.LayoutParams(0, WRAP, 1.0f));
+        LinearLayout heading = new LinearLayout(this);
+        heading.setOrientation(LinearLayout.VERTICAL);
+        TextView eyebrow = text("TURBOPR", 9, R.color.cyan, true);
+        eyebrow.setLetterSpacing(0.12f);
+        TextView title = text("Licence et activation", 19, R.color.text, true);
+        heading.addView(eyebrow);
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(MATCH, WRAP);
+        titleLp.topMargin = dp(2);
+        heading.addView(title, titleLp);
+        header.addView(heading, new LinearLayout.LayoutParams(0, WRAP, 1.0f));
         Button close = outlineButton("Fermer", R.color.cyan, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -2226,51 +2234,104 @@ public class MainActivity extends Activity {
             }
         });
         close.setContentDescription("Fermer l'activation et revenir à l'accueil");
-        header.addView(close);
+        close.setMinHeight(dp(42));
+        close.setPadding(dp(13), dp(8), dp(13), dp(8));
+        header.addView(close, new LinearLayout.LayoutParams(WRAP, dp(44)));
         content.addView(header);
 
         ScrollView licenseScroll = new ScrollView(this);
-        licenseScroll.setFillViewport(ANIMATE_LOGO);
-        licenseScroll.setVerticalScrollBarEnabled(ANIMATE_LOGO);
+        licenseScroll.setFillViewport(true);
+        licenseScroll.setVerticalScrollBarEnabled(false);
+        licenseScroll.setClipToPadding(false);
+        licenseScroll.setPadding(0, dp(12), 0, dp(4));
+        LinearLayout scrollContent = new LinearLayout(this);
+        scrollContent.setOrientation(LinearLayout.VERTICAL);
+        scrollContent.setClipChildren(false);
+        scrollContent.setClipToPadding(false);
+        scrollContent.addView(buildLicenseHero());
         this.licenseCardView = buildLicenseCard();
-        licenseScroll.addView(this.licenseCardView, new ScrollView.LayoutParams(MATCH, WRAP));
+        scrollContent.addView(this.licenseCardView, new LinearLayout.LayoutParams(MATCH, WRAP));
+        licenseScroll.addView(scrollContent, new ScrollView.LayoutParams(MATCH, WRAP));
         LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(MATCH, 0, 1.0f);
-        scrollLp.topMargin = dp(10);
         content.addView(licenseScroll, scrollLp);
 
         panel.addView(content, new FrameLayout.LayoutParams(MATCH, MATCH));
         return panel;
     }
 
+    private View buildLicenseHero() {
+        FrameLayout hero = new FrameLayout(this);
+        int heroEnd = shade(c(R.color.cyan), this.light ? -0.20f : -0.38f);
+        hero.setBackground(gradient(c(R.color.blue), heroEnd, 22, alpha(c(R.color.text), 42), 1));
+        hero.setPadding(dp(17), dp(16), dp(12), dp(16));
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout copy = new LinearLayout(this);
+        copy.setOrientation(LinearLayout.VERTICAL);
+        TextView overline = text("ACCÈS PERSONNEL", 9, R.color.text, true);
+        overline.setTextColor(0xDFFFFFFF);
+        overline.setLetterSpacing(0.11f);
+        TextView title = text("Activez TurboPR", 19, R.color.text, true);
+        title.setTextColor(0xFFFFFFFF);
+        title.setPadding(0, dp(5), 0, dp(3));
+        TextView caption = text("Saisissez le jeton reçu pour cet appareil.", 11, R.color.text, ANIMATE_LOGO);
+        caption.setTextColor(0xE8FFFFFF);
+        copy.addView(overline);
+        copy.addView(title);
+        copy.addView(caption);
+        row.addView(copy, new LinearLayout.LayoutParams(0, WRAP, 1.0f));
+
+        ImageView robot = new ImageView(this);
+        robot.setImageResource(R.drawable.ic_robot_foreground);
+        robot.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        robot.setContentDescription("Mascotte TurboPR");
+        LinearLayout.LayoutParams robotLp = new LinearLayout.LayoutParams(dp(65), dp(69));
+        robotLp.leftMargin = dp(8);
+        row.addView(robot, robotLp);
+        hero.addView(row, new FrameLayout.LayoutParams(MATCH, WRAP, Gravity.CENTER_VERTICAL));
+        LinearLayout.LayoutParams heroLp = new LinearLayout.LayoutParams(MATCH, WRAP);
+        heroLp.bottomMargin = dp(13);
+        hero.setLayoutParams(heroLp);
+        return hero;
+    }
+
     private View buildLicenseCard() {
-        LinearLayout card = card();
-        card.addView(sectionTitle("ÉTAT DE LA LICENCE", R.color.green));
+        LinearLayout sections = new LinearLayout(this);
+        sections.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout statusCard = card();
+        statusCard.addView(sectionTitle("ÉTAT DE LA LICENCE", R.color.green));
         this.tvLicStatus = text("", 14, R.color.amber, true);
         this.tvLicStatus.setPadding(dp(12), dp(9), dp(12), dp(9));
         this.tvLicStatus.setMinHeight(dp(42));
         this.tvLicStatus.setGravity(Gravity.CENTER_VERTICAL);
         this.tvLicStatus.setContentDescription("État de la licence");
         this.tvLicInfo = text("", 12, R.color.muted, ANIMATE_LOGO);
-        this.tvLicInfo.setPadding(dp(2), dp(5), dp(2), dp(10));
-        card.addView(this.tvLicStatus);
-        card.addView(this.tvLicInfo);
+        this.tvLicInfo.setPadding(dp(2), dp(8), dp(2), dp(1));
+        statusCard.addView(this.tvLicStatus);
+        statusCard.addView(this.tvLicInfo);
+        sections.addView(statusCard);
+
+        LinearLayout deviceCard = card();
+        deviceCard.addView(sectionTitle("VOTRE APPAREIL", R.color.cyan));
         TextView deviceLabel = text("CODE APPAREIL", 10, R.color.muted, true);
         deviceLabel.setLetterSpacing(0.08f);
-        deviceLabel.setPadding(dp(2), dp(5), dp(2), dp(6));
-        card.addView(deviceLabel);
+        deviceLabel.setPadding(dp(2), dp(1), dp(2), dp(7));
+        deviceCard.addView(deviceLabel);
         LinearLayout deviceTile = new LinearLayout(this);
         deviceTile.setOrientation(LinearLayout.VERTICAL);
         deviceTile.setGravity(Gravity.CENTER);
-        deviceTile.setBackground(rounded(cTile(), 14, c(R.color.border), 1));
-        deviceTile.setPadding(dp(12), dp(13), dp(12), dp(13));
-        this.tvDevice = text("", 19, R.color.cyan, true);
+        deviceTile.setBackground(rounded(cTile(), 15, c(R.color.border), 1));
+        deviceTile.setPadding(dp(10), dp(11), dp(10), dp(10));
+        this.tvDevice = text("", 13, R.color.cyan, true);
         this.tvDevice.setGravity(Gravity.CENTER);
-        this.tvDevice.setLetterSpacing(0.035f);
+        this.tvDevice.setLetterSpacing(0.025f);
         this.tvDevice.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
         this.tvDevice.setContentDescription("Code appareil");
         this.tvDevice.setTextIsSelectable(true);
         deviceTile.addView(this.tvDevice, new LinearLayout.LayoutParams(MATCH, WRAP));
-        card.addView(deviceTile);
+        deviceCard.addView(deviceTile);
         Button copyCode = ghostButton("Copier le code appareil", new View.OnClickListener() { // from class: mg.turbobot.MainActivity.38
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
@@ -2279,15 +2340,24 @@ public class MainActivity extends Activity {
             }
         });
         copyCode.setContentDescription("Copier le code appareil dans le presse-papiers");
-        card.addView(copyCode);
-        TextView deviceHint = text("Envoyez ce code à l'administrateur pour recevoir un jeton lié à cet appareil.", 11, R.color.muted, ANIMATE_LOGO);
-        deviceHint.setPadding(dp(2), dp(2), dp(2), dp(4));
-        card.addView(deviceHint);
-        TextView tokenLabel = text("JETON DE LICENCE", 11, R.color.text, true);
-        tokenLabel.setPadding(dp(2), dp(10), 0, dp(4));
-        card.addView(tokenLabel);
+        copyCode.setText("Copier le code");
+        LinearLayout.LayoutParams copyCodeLp = new LinearLayout.LayoutParams(WRAP, dp(42));
+        copyCodeLp.gravity = Gravity.CENTER_HORIZONTAL;
+        copyCodeLp.topMargin = dp(7);
+        deviceCard.addView(copyCode, copyCodeLp);
+        TextView deviceHint = text("Envoyez ce code à l'administrateur pour recevoir votre jeton personnel.", 11, R.color.muted, ANIMATE_LOGO);
+        deviceHint.setGravity(Gravity.CENTER);
+        deviceHint.setPadding(dp(3), dp(8), dp(3), 0);
+        deviceCard.addView(deviceHint);
+        sections.addView(deviceCard);
+
+        LinearLayout activationCard = card();
+        activationCard.addView(sectionTitle("ACTIVER LA LICENCE", R.color.green));
+        TextView tokenHint = text("Collez le jeton complet reçu par WhatsApp ou Telegram.", 11, R.color.muted, ANIMATE_LOGO);
+        tokenHint.setPadding(dp(2), 0, dp(2), dp(8));
+        activationCard.addView(tokenHint);
         this.etToken = new EditText(this);
-        this.etToken.setHint("Collez le jeton reçu ici");
+        this.etToken.setHint("Collez votre jeton ici");
         this.etToken.setHintTextColor(c(R.color.muted));
         this.etToken.setTextColor(c(R.color.text));
         this.etToken.setTextSize(12.0f);
@@ -2302,35 +2372,51 @@ public class MainActivity extends Activity {
         bg.addState(new int[]{android.R.attr.state_focused}, rounded(c(R.color.field), 12, c(R.color.green), 2));
         bg.addState(new int[0], rounded(c(R.color.field), 12, c(R.color.border), 1));
         this.etToken.setBackground(bg);
-        card.addView(this.etToken, new LinearLayout.LayoutParams(MATCH, WRAP));
-        Button activate = primaryButton("Vérifier et activer le jeton", R.color.green, R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.39
+        activationCard.addView(this.etToken, new LinearLayout.LayoutParams(MATCH, WRAP));
+        Button activate = primaryButton("Activer ma licence", R.color.green, R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.39
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 MainActivity.this.onActivateToken();
             }
         });
+        activate.setMinHeight(dp(56));
         activate.setContentDescription("Vérifier puis activer le jeton saisi");
-        card.addView(activate);
-        TextView ask = text("Besoin d'un jeton ? Envoyez ce code appareil :", 12, R.color.muted, ANIMATE_LOGO);
-        ask.setPadding(dp(2), dp(10), 0, 0);
-        card.addView(ask);
-        card.addView(withIcon(outlineButton("WhatsApp", R.color.green, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.40
+        activationCard.addView(activate);
+        sections.addView(activationCard);
+
+        LinearLayout contactCard = card();
+        contactCard.addView(sectionTitle("BESOIN D'UN JETON ?", R.color.blue));
+        TextView ask = text("Contactez l'administrateur pour recevoir un jeton lié à votre appareil.", 11, R.color.muted, ANIMATE_LOGO);
+        ask.setPadding(dp(2), 0, dp(2), dp(3));
+        contactCard.addView(ask);
+        LinearLayout contactRow = new LinearLayout(this);
+        contactRow.setOrientation(LinearLayout.HORIZONTAL);
+        contactRow.setGravity(Gravity.CENTER_VERTICAL);
+        Button whatsapp = withIcon(outlineButton("WhatsApp", R.color.green, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.40
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 MainActivity.this.openWhatsApp();
             }
-        }), R.drawable.ic_chat, c(R.color.green)));
-        card.addView(withIcon(outlineButton("Telegram", R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.41
+        }), R.drawable.ic_chat, c(R.color.green));
+        Button telegram = withIcon(outlineButton("Telegram", R.color.cyan, new View.OnClickListener() { // from class: mg.turbobot.MainActivity.41
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 MainActivity.this.openTelegram();
             }
-        }), R.drawable.ic_send, c(R.color.cyan)));
+        }), R.drawable.ic_send, c(R.color.cyan));
+        LinearLayout.LayoutParams contactLp = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
+        contactLp.rightMargin = dp(5);
+        contactRow.addView(whatsapp, contactLp);
+        LinearLayout.LayoutParams telegramLp = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
+        telegramLp.leftMargin = dp(5);
+        contactRow.addView(telegram, telegramLp);
+        contactCard.addView(contactRow);
         TextView contacts = text("+" + CONTACT_NUMBER + "  ·  @" + TELEGRAM_USER, 12, R.color.muted, ANIMATE_LOGO);
         contacts.setGravity(Gravity.CENTER);
-        contacts.setPadding(0, dp(3), 0, 0);
-        card.addView(contacts);
-        return card;
+        contacts.setPadding(0, dp(4), 0, 0);
+        contactCard.addView(contacts);
+        sections.addView(contactCard);
+        return sections;
     }
 
     private void updateLicenseCard() {

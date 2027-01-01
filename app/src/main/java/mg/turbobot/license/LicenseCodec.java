@@ -12,7 +12,7 @@ import java.util.Locale;
 
 public final class LicenseCodec {
     public static final String B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-    private static final String DEVICE_CODE_PREFIX = "TB-";
+    private static final String DEVICE_CODE_PREFIX = "AMN-";
     public static final int BAD_FORMAT = 1;
     public static final int BAD_SIGNATURE = 2;
     public static final long DATE_BASE_EPOCH_DAY = 18262;
@@ -438,9 +438,11 @@ public final class LicenseCodec {
         }
         long value = ((tag[OK] & 255L) << 24) | ((tag[1] & 255L) << 16)
                 | ((tag[2] & 255L) << 8) | (tag[VERSION] & 255L);
-        String digits = String.format(Locale.ROOT, "%010d", Long.valueOf(value));
-        int check = decimalCheckDigit(digits);
-        return digits.substring(OK, 5) + "-" + digits.substring(5, 10) + "-" + check;
+        String mixed = Integer.toString((int) ((value >>> 16) & 65535L), 36).toUpperCase(Locale.ROOT);
+        mixed = String.format(Locale.ROOT, "%4s", mixed).replace(' ', '0');
+        String binary = String.format(Locale.ROOT, "%16s", Long.toBinaryString(value & 65535L)).replace(' ', '0');
+        return mixed + "-" + binary.substring(OK, 4) + "-" + binary.substring(4, 8)
+                + "-" + binary.substring(8, 12) + "-" + binary.substring(12, 16);
     }
 
     public static byte[] parseDeviceCode(String text) {
@@ -448,8 +450,12 @@ public final class LicenseCodec {
             return null;
         }
         String normalized = text.trim().toUpperCase(Locale.ROOT);
+        boolean currentFormat = normalized.startsWith(DEVICE_CODE_PREFIX);
+        boolean oldPrefix = normalized.startsWith("TB-");
         if (normalized.startsWith(DEVICE_CODE_PREFIX)) {
             normalized = normalized.substring(DEVICE_CODE_PREFIX.length());
+        } else if (oldPrefix) {
+            normalized = normalized.substring(3);
         }
         StringBuilder sb = new StringBuilder();
         for (int i = OK; i < normalized.length(); i++) {
@@ -459,6 +465,56 @@ public final class LicenseCodec {
             }
         }
         byte[] out = new byte[VERSION_UNTIL];
+        if (currentFormat) {
+            if (sb.length() < 4) {
+                return null;
+            }
+            int high;
+            try {
+                high = Integer.parseInt(sb.substring(OK, 4), 36);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+            if (high > 65535) {
+                return null;
+            }
+            int low;
+            if (sb.length() == 20) {
+                String binary = sb.substring(4);
+                for (int i = OK; i < binary.length(); i++) {
+                    if (binary.charAt(i) != '0' && binary.charAt(i) != '1') {
+                        return null;
+                    }
+                }
+                low = Integer.parseInt(binary, 2);
+            } else if (sb.length() == 10) {
+                String number = sb.substring(4, 9);
+                for (int i = OK; i < number.length(); i++) {
+                    if (!Character.isDigit(number.charAt(i))) {
+                        return null;
+                    }
+                }
+                if (!Character.isDigit(sb.charAt(9)) || sb.charAt(9) - '0' != decimalCheckDigit(number)) {
+                    return null;
+                }
+                try {
+                    low = Integer.parseInt(number);
+                } catch (NumberFormatException e) {
+                    return null;
+                }
+                if (low > 65535) {
+                    return null;
+                }
+            } else {
+                return null;
+            }
+            long value = ((long) high << 16) | (low & 65535L);
+            out[OK] = (byte) (value >>> 24);
+            out[1] = (byte) (value >>> 16);
+            out[2] = (byte) (value >>> 8);
+            out[VERSION] = (byte) value;
+            return out;
+        }
         if (sb.length() == 11) {
             String digits = sb.toString();
             for (int i = OK; i < digits.length(); i++) {

@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
 import java.security.KeyPair;
@@ -11,7 +12,6 @@ import java.security.KeyPairGenerator;
 import java.security.SecureRandom;
 import java.security.spec.ECGenParameterSpec;
 import java.security.spec.PKCS8EncodedKeySpec;
-import java.time.LocalDate;
 import java.util.Base64;
 import java.util.Set;
 import java.nio.file.attribute.PosixFilePermission;
@@ -26,8 +26,12 @@ public final class LicenseAdmin {
     public static void main(String[] args) {
         try {
             if (args.length == 0) {
-                usage();
-                System.exit(2);
+                LicenseAdminWindow.open();
+                return;
+            }
+            if ("gui".equals(args[0]) && args.length == 1) {
+                LicenseAdminWindow.open();
+                return;
             }
             if ("keygen".equals(args[0])) {
                 keygen(args);
@@ -97,21 +101,29 @@ public final class LicenseAdmin {
             usage();
             throw new IllegalArgumentException("usage de issue incorrect");
         }
-        Path privatePath = Paths.get(args[1]);
-        String rawDeviceCode = args[2].trim();
-        String deviceCode = rawDeviceCode.replaceFirst("(?i)^TB-", "");
         int days;
         try {
             days = Integer.parseInt(args[3]);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("la durée doit être un nombre entier de jours");
         }
+        IssuedLicense issued = createLicense(Paths.get(args[1]), args[2], days);
+
+        System.out.println("Appareil : " + issued.deviceCode);
+        System.out.println("Valable jusqu'au : " + issued.expiresOn);
+        System.out.println("Jeton :");
+        System.out.println(issued.token);
+    }
+
+    static IssuedLicense createLicense(Path privatePath, String rawDeviceCode, int days)
+            throws IOException, GeneralSecurityException {
         if (days < 1 || days > LicenseCodec.MAX_DAYS) {
             throw new IllegalArgumentException("la durée doit être comprise entre 1 et " + LicenseCodec.MAX_DAYS + " jours");
         }
+        String deviceCode = rawDeviceCode == null ? "" : rawDeviceCode.trim().replaceFirst("(?i)^TB-", "");
         byte[] device = LicenseCodec.parseDeviceCode(deviceCode);
         if (device == null) {
-            throw new IllegalArgumentException("code appareil invalide; format attendu : TB-12345-67890-1");
+            throw new IllegalArgumentException("code appareil invalide; copiez exactement celui affiché dans l'application");
         }
 
         byte[] privateDer = readPkcs8(privatePath);
@@ -122,11 +134,19 @@ public final class LicenseAdmin {
         LocalDate expiresOn = LocalDate.now().plusDays(days);
         String token = LicenseCodec.createUntilAt(privateKey, id, expiresOn.toEpochDay(),
                 LicenseCodec.UNITS_PER_DAY, device);
+        return new IssuedLicense("AMN-" + LicenseCodec.deviceCode(device), expiresOn, token);
+    }
 
-        System.out.println("Appareil : TB-" + LicenseCodec.deviceCode(device));
-        System.out.println("Valable jusqu'au : " + expiresOn);
-        System.out.println("Jeton :");
-        System.out.println(token);
+    static final class IssuedLicense {
+        final String deviceCode;
+        final LocalDate expiresOn;
+        final String token;
+
+        IssuedLicense(String deviceCode, LocalDate expiresOn, String token) {
+            this.deviceCode = deviceCode;
+            this.expiresOn = expiresOn;
+            this.token = token;
+        }
     }
 
     private static byte[] readPkcs8(Path path) throws IOException {
@@ -162,6 +182,7 @@ public final class LicenseAdmin {
 
     private static void usage() {
         System.err.println("Usage:");
+        System.err.println("  LicenseAdmin [gui]");
         System.err.println("  LicenseAdmin keygen <private.pem> <public-key.txt> [--replace-public]");
         System.err.println("  LicenseAdmin issue <private.pem> <device-code> <days>");
     }

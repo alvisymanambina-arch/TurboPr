@@ -1,30 +1,40 @@
-# Fitaovana admin hamokarana jeton TurboPR
+# Administration des licences TurboPR
 
-Fitaovana Java mandeha offline ity. Mamorona key pair EC P-256 iray indray mandeha izy, ary mamorona jeton mifamatotra amin'ny code appareil sy ny isan'ny andro.
+Cet outil Java fonctionne hors ligne. Il génère des jetons liés à un appareil et à une durée de validité. La fenêtre d’administration évite de retaper la longue commande à chaque émission.
 
-## Fanamboarana
+## Ouvrir la fenêtre d’administration
 
-Ao amin'ny fototry ny project no alefaso:
+Depuis la racine du projet, lancez :
 
 ```sh
-mkdir -p /tmp/turbopr-license-admin
-javac -d /tmp/turbopr-license-admin app/src/main/java/mg/turbobot/license/LicenseCodec.java tools/license-admin/LicenseAdmin.java
+./tools/license-admin/run.sh
 ```
 
-## Mamorona key pair vaovao
+Dans la fenêtre :
 
-Ataovy indray mandeha ihany. Ny private key dia tehirizina any ivelan'ny project, ao amin'ny `/home/alvisy/.config/turbopr-license/private.pem`; ny public key kosa apetraka ao amin'ny asset ampiasain'ny app.
+1. Vérifiez le chemin de `private.pem` ou sélectionnez le fichier.
+2. Copiez le code appareil affiché dans TurboPR.
+3. Choisissez la durée de validité en jours.
+4. Cliquez sur **Générer le jeton**, puis sur **Copier le jeton**.
+
+Envoyez le jeton à l’utilisateur. L’outil n’a pas besoin d’Internet. Ne partagez jamais `private.pem` et ne l’ajoutez ni à l’APK ni à Git.
+
+Le script `run.sh` compile l’outil dans `/tmp/turbopr-license-admin` avant de l’ouvrir.
+
+## Créer une nouvelle paire de clés
+
+Cette opération ne doit être faite qu’une seule fois. La clé privée est enregistrée hors du projet dans `/home/alvisy/.config/turbopr-license/private.pem`. La clé publique est installée dans les ressources de l’application.
 
 ```sh
 java -cp /tmp/turbopr-license-admin LicenseAdmin keygen /home/alvisy/.config/turbopr-license/private.pem app/src/main/assets/license_pubkey.txt --replace-public
 ```
 
-Ny famoronana key pair vaovao dia manova ny public key ampiasain'ny app. Mila amboarina sy apetraka amin'ny utilisateurs ny APK vaovao vao hiasa ireo jeton foronina amin'ilay private key vaovao. Aza zaraina, aza ampidirina Git, ary tehirizo amin'ny backup azo antoka ny `private.pem`.
+Une nouvelle paire remplace la clé publique utilisée par l’application. Il faut alors construire et installer un nouvel APK avant que les jetons signés avec la nouvelle clé privée puissent être utilisés. Gardez une sauvegarde sûre de `private.pem` et ne la partagez jamais.
 
-## Mamorona jeton
+## Émettre un jeton depuis le terminal
 
 ```sh
-java -cp /tmp/turbopr-license-admin LicenseAdmin issue /home/alvisy/.config/turbopr-license/private.pem TB-12345-67890-1 30
+java -cp /tmp/turbopr-license-admin LicenseAdmin issue /home/alvisy/.config/turbopr-license/private.pem AMN-0QTB-0000-1001-0110-0110 30
 ```
 
-Soloy amin'ny code appareil tena izy sy ny isan'ny andro irina ny `TB-12345-67890-1` sy `30`. Ekena koa ny code taloha `TB-ABCD-EF12`. Alefaso amin'ny utilisateur ilay jeton asehon'ny baiko farany.
+Remplacez le code d’exemple par le code exact affiché dans l’application et `30` par le nombre de jours souhaité. Les anciens codes commençant par `TB-` et l’ancien format `AMN-...-######` restent acceptés.
